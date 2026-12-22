@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Business Simulator 2026</title>
+<link href="https://googleapis.com" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0e131f; --panel: #182032; --border: #475569;
+    --gold: #facc15; --green: #4ade80; --red: #f87171; --blue: #2563eb;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: #f1f5f9;
+    font-family: 'VT323', monospace; font-size: 21px; padding: 14px;
+  }
+  h1, h2, h3, .px { font-family: 'Press Start 2P', monospace; color: var(--gold); text-shadow: 3px 3px 0 #000; line-height: 1.5; }
+  h1 { font-size: 21px; text-align: center; margin-bottom: 14px; }
+  h2 { font-size: 14px; margin-top: 0; }
+  h3 { font-size: 11px; margin-top: 0; }
+  .card {
+    background: var(--panel); border: 3px solid var(--border);
+    padding: 14px; margin-bottom: 14px; box-shadow: 5px 5px 0 #000;
+  }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1.45fr; gap: 16px; }
+  .grid-map { display: grid; grid-template-columns: 1.85fr 1fr; gap: 16px; }
+  .grid-5 { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+  input, select, textarea {
+    width: 100%; background: #090d16; color: #fff; border: 2px solid var(--border);
+    padding: 8px; font-family: 'VT323', monospace; font-size: 21px; margin: 5px 0 11px;
+  }
+  button {
+    font-family: 'Press Start 2P', monospace; font-size: 10px; background: var(--blue);
+    color: #fff; border: 3px solid #93c5fd; padding: 9px 12px; cursor: pointer;
+    box-shadow: 4px 4px 0 #000; margin: 4px 2px;
+  }
+  button:hover:not(:disabled) { transform: translate(2px, 2px); box-shadow: 2px 2px 0 #000; }
+  button:disabled { opacity: 0.6; cursor: wait; }
+  button.gold { background: var(--gold); color: #111; border-color: #fef08a; }
+  button.green { background: var(--green); color: #111; border-color: #bbf7d0; }
+  button.red { background: var(--red); color: #111; border-color: #fecaca; }
+  .ticker {
+    background: #070a10; border: 3px solid var(--gold); padding: 10px 14px;
+    font-family: 'Press Start 2P', monospace; font-size: 11px; color: var(--gold);
+    margin-bottom: 14px; line-height: 1.6;
+  }
+  .dilemma-banner {
+    background: #451a03; border: 3px solid #f59e0b; padding: 14px;
+    margin-bottom: 14px; box-shadow: 5px 5px 0 #000;
+  }
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .tab-btn { background: var(--panel); border-color: var(--border); }
+  .tab-btn.active { background: var(--gold); color: #111; border-color: #fff; }
+  .metric-val { font-family: 'Press Start 2P', monospace; font-size: 14px; color: var(--green); margin-top: 6px; }
+  .hidden { display: none; }
+  @media (max-width: 850px) { .grid-2, .grid-map { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<h1>🏢 BUSINESS SIMULATOR 2026</h1>
+
+<!-- SETUP SCREEN -->
+<div id="setup-screen" class="grid-2" style="max-width:1120px; margin:16px auto;">
+  <div class="card">
+    <h2>1. FOUNDER AVATAR</h2>
+    <label>Founder Name</label>
+    <input id="f-name" value="Alex Mercer" />
+    <label>Skin Tone</label>
+    <select id="f-skin" onchange="drawAvatar()">
+      <option value="#f1c27d">Warm Tan</option>
+      <option value="#ffdbac">Light</option>
+      <option value="#c68642">Olive / Bronze</option>
+      <option value="#8d5524">Brown</option>
+      <option value="#4b2c20">Deep</option>
+    </select>
+    <label>Hairstyle</label>
+    <select id="f-hair-style" onchange="drawAvatar()">
+      <option value="part">Executive Part</option>
+      <option value="spiky">Spiky Tech</option>
+      <option value="long">Long Flow</option>
+      <option value="buzz">Buzz Cut</option>
+    </select>
+    <label>Hair Color</label>
+    <select id="f-hair" onchange="drawAvatar()">
+      <option value="#1f2937">Jet Black</option>
+      <option value="#78350f">Chestnut</option>
+      <option value="#d97706">Gold Blonde</option>
+      <option value="#dc2626">Crimson</option>
+      <option value="#e5e7eb">Platinum</option>
+    </select>
+    <label>Power Suit</label>
+    <select id="f-suit" onchange="drawAvatar()">
+      <option value="#1e3a8a">Wall St. Navy</option>
+      <option value="#111827">Midnight Charcoal</option>
+      <option value="#065f46">Emerald Tycoon</option>
+      <option value="#7f1d1d">Burgundy Exec</option>
+      <option value="#581c87">Royal Violet</option>
+    </select>
+    <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+      <input type="checkbox" id="f-glasses" checked onchange="drawAvatar()" style="width:auto; margin:0;" /> Executive Glasses
+    </label>
+    <div id="avatar-preview" style="margin-top:12px;"></div>
+  </div>
+
+  <div class="card">
+    <h2>2. BUILD ANY BUSINESS</h2>
+    <label>Company Name</label>
+    <input id="b-name" value="Neon Byte Roasters" />
+    <label>Describe your business (Type ANYTHING — AI generates products, rivals, HQ floors & VC startups!)</label>
+    <textarea id="b-concept" rows="3">Cyberpunk espresso & hacker lounge serving nootropic cold brews</textarea>
+    <label>Select Mode</label>
+    <select id="b-mode">
+      <option value="Career">Career (Start Ƀ5,000 → Reach Ƀ1,000,000 Valuation)</option>
+      <option value="Sandbox">Sandbox (Start Ƀ10,000,000)</option>
+      <option value="Endless">Endless (Start Ƀ5,000 → Infinite Scale)</option>
+    </select>
+    <button class="green" style="width:100%; padding:14px; font-size:12px;" onclick="startGame()" id="launch-btn">🚀 GENERATE WORLD & LAUNCH</button>
+  </div>
+</div>
+
+<!-- MAIN INTERACTIVE EXECUTIVE HUB -->
+<div id="game-screen" class="hidden" style="max-width:1280px; margin:0 auto;">
+  <div class="card" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+    <div style="display:flex; align-items:center; gap:14px;">
+      <div id="hud-avatar"></div>
+      <div>
+        <h2 id="hud-title" style="margin-bottom:6px;"></h2>
+        <div id="hud-sub" style="color:#94a3b8;"></div>
+      </div>
+    </div>
+    <div>
+      <button class="gold" onclick="nextWeek()" id="next-wk-btn">⏭️ NEXT WEEK</button>
+      <button class="red" onclick="location.reload()">🔄 NEW COMPANY</button>
+    </div>
+  </div>
+
+  <div class="ticker" id="news-ticker">📰 LOADING MARKET DATA...</div>
+  <div id="dilemma-box" class="dilemma-banner hidden"></div>
+
+  <div class="grid-5">
+    <div class="card"><div>BUCKEROOS</div><div class="metric-val" id="m-cash">Ƀ5,000</div><div id="m-net" style="color:#94a3b8;">Ƀ0/wk</div></div>
+    <div class="card"><div>VALUATION</div><div class="metric-val" id="m-val">Ƀ5,000</div><div id="m-share" style="color:#94a3b8;">Ƀ0.05/sh</div></div>
+    <div class="card"><div>WEEK / QTR</div><div class="metric-val" id="m-week">W1 (Q1)</div><div id="m-owner" style="color:#94a3b8;">100% Owned</div></div>
+    <div class="card"><div>BRAND POWER</div><div class="metric-val" id="m-brand">18.0%</div><div id="m-board" style="color:#94a3b8;">Board: 100%</div></div>
+    <div class="card"><div>LOCATIONS</div><div class="metric-val" id="m-locs">0</div><div id="m-prod" style="color:#94a3b8;"></div></div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="showTab('map', this)">🗺️ INTERACTIVE CITY MAP</button>
+    <button class="tab-btn" onclick="showTab('ops', this)">🏪 STORE OPERATIONS</button>
+    <button class="tab-btn" onclick="showTab('hq', this)">🏢 HQ, R&D & C-SUITE</button>
+    <button class="tab-btn" onclick="showTab('fin', this)">📈 WALL ST, VC & M&A</button>
+    <button class="tab-btn" onclick="showTab('ai', this)">🧠 AI EXECUTIVE DESK</button>
+  </div>
+
+  <!-- TAB 1: CLICKABLE PIXEL CANVAS MAP -->
+  <div id="tab-map" class="card">
+    <div class="grid-map">
+      <div>
+        <div style="border:4px solid #475569; background:#0b1120; padding:8px; box-shadow:5px 5px 0 #000;">
+          <canvas id="cityCanvas" width="820" height="340" style="width:100%; height:auto; image-rendering:pixelated; cursor:pointer; display:block;"></canvas>
+          <div style="font-family:monospace; color:#94a3b8; font-size:13px; margin-top:6px;">
+            🖱️ Click directly on any District Zone on the map to inspect foot traffic, rivals, and lease property!
+          </div>
+        </div>
+      </div>
+      <div id="district-inspector"></div>
+    </div>
+  </div>
+
+  <!-- TAB 2: STORE OPERATIONS -->
+  <div id="tab-ops" class="card hidden"></div>
+
+  <!-- TAB 3: HQ, R&D & C-SUITE -->
+  <div id="tab-hq" class="card hidden"></div>
+
+  <!-- TAB 4: BANK, IPO, STOCKS, VC & M&A -->
+  <div id="tab-fin" class="card hidden"></div>
+
+  <!-- TAB 5: AI EXECUTIVE DESK -->
+  <div id="tab-ai" class="card hidden">
+    <h2>🧠 AI EXECUTIVE COMMAND — DO LITERALLY ANYTHING</h2>
+    <p>Type any wild idea, publicity stunt, rival sabotage, product pivot, or corporate deal—and Groq AI will simulate the exact fallout:</p>
+    <div style="margin-bottom:8px;">
+      <button onclick="setPreset('leak')">🎭 Leak Rival Secret Recipe</button>
+      <button onclick="setPreset('viral')">🛸 Viral Celebrity Collab</button>
+      <button onclick="setPreset('poach')">🕵️ Poach Rival Engineers</button>
+    </div>
+    <input id="ai-order-input" placeholder="e.g., Host a midnight tournament at our flagship location to go viral" />
+    <button class="gold" style="width:100%; padding:12px;" onclick="sendAiOrder()" id="ai-order-btn">⚡ EXECUTE AI ORDER</button>
+    <h3 style="margin-top:18px;">📜 LIVE EXECUTIVE LOG</h3>
+    <div id="ai-feed"></div>
+  </div>
+</div>
+
+<script>
+let G = null;
+let animTick = 0;
+const cars = [
+  {x: 40, y: 166, dx: 2.2, col: '#facc15'},
+  {x: 740, y: 174, dx: -1.8, col: '#38bdf8'},
+  {x: 426, y: 30, dy: 1.5, col: '#f43f5e'}
+];
+
+function avatarSVG(skin, hair, style, suit, glasses, size=92) {
+  let hairSvg = `<rect x="4" y="2" width="8" height="1" fill="${hair}"/>`;
+  if (style === "part") hairSvg = `<rect x="4" y="1" width="8" height="2" fill="${hair}"/><rect x="3" y="2" width="10" height="2" fill="${hair}"/>`;
+  if (style === "spiky") hairSvg = `<rect x="4" y="0" width="2" height="2" fill="${hair}"/><rect x="7" y="0" width="2" height="2" fill="${hair}"/><rect x="10" y="0" width="2" height="2" fill="${hair}"/><rect x="3" y="2" width="10" height="2" fill="${hair}"/>`;
+  if (style === "long") hairSvg = `<rect x="3" y="1" width="10" height="3" fill="${hair}"/><rect x="3" y="4" width="2" height="6" fill="${hair}"/><rect x="11" y="4" width="2" height="6" fill="${hair}"/>`;
+  const glassSvg = glasses ? `<rect x="5" y="5" width="2" height="2" fill="#38bdf8"/><rect x="9" y="5" width="2" height="2" fill="#38bdf8"/><rect x="7" y="5" width="2" height="1" fill="#111"/>` : "";
+
+  return `<svg width="${size}" height="${size}" viewBox="0 0 16 16" shape-rendering="crispEdges" style="border:4px solid #facc15; background:#090d16; padding:5px; box-shadow:4px 4px 0 #000;">
+    <rect x="4" y="3" width="8" height="7" fill="${skin}"/>
+    ${hairSvg}
+    <rect x="5" y="5" width="1" height="2" fill="#111"/><rect x="10" y="5" width="1" height="2" fill="#111"/>
+    ${glassSvg}
+    <rect x="7" y="8" width="2" height="1" fill="#7f1d1d"/>
+    <rect x="2" y="10" width="12" height="6" fill="${suit}"/>
+    <rect x="7" y="10" width="2" height="5" fill="#fff"/><rect x="7" y="11" width="2" height="4" fill="#ef4444"/>
+  </svg>`;
+}
+
+function drawAvatar() {
+  document.getElementById("avatar-preview").innerHTML = avatarSVG(
+    document.getElementById("f-skin").value,
+    document.getElementById("f-hair").value,
+    document.getElementById("f-hair-style").value,
+    document.getElementById("f-suit").value,
+    document.getElementById("f-glasses").checked,
+    104
+  );
+}
+drawAvatar();
+
+// Clickable Pixel City Map Setup
+const canvas = document.getElementById("cityCanvas");
+const ctx = canvas.getContext("2d");
+
+canvas.addEventListener("click", (e) => {
+  if (!G) return;
+  const rect = canvas.getBoundingClientRect();
+  const scaleX = canvas.width / rect.width;
+  const scaleY = canvas.height / rect.height;
+  const mx = (e.clientX - rect.left) * scaleX;
+  const my = (e.clientY - rect.top) * scaleY;
+
+  G.districts.forEach((d, idx) => {
+    if (mx >= d.x && mx <= d.x + d.w && my >= d.y && my <= d.y + d.h) {
+      G.selectedDistrict = idx;
+      renderAll();
+    }
+  });
+});
+
+function animateMap() {
+  if (G) {
+    animTick++;
+    ctx.fillStyle = "#14532d";
+    ctx.fillRect(0, 0, 820, 340);
+
+    // River
+    ctx.fillStyle = "#0284c7";
+    ctx.fillRect(755, 0, 65, 340);
+    ctx.fillStyle = "#38bdf8";
+    for (let y = (animTick % 20); y < 340; y += 20) {
+      ctx.fillRect(768, y, 14, 4);
+      ctx.fillRect(792, y + 10, 14, 4);
+    }
+
+    // Roads
+    ctx.fillStyle = "#334155";
+    ctx.fillRect(0, 160, 755, 24);
+    ctx.fillRect(420, 0, 24, 340);
+    ctx.fillStyle = "#facc15";
+    for (let x = 0; x < 755; x += 24) ctx.fillRect(x, 171, 12, 2);
+    for (let y = 0; y < 340; y += 24) ctx.fillRect(431, y, 2, 12);
+
+    // Districts
+    G.districts.forEach((d, idx) => {
+      const isSel = idx === G.selectedDistrict;
+      ctx.fillStyle = isSel ? "rgba(250, 204, 21, 0.24)" : "rgba(15, 23, 42, 0.58)";
+      ctx.fillRect(d.x, d.y, d.w, d.h);
+      ctx.strokeStyle = isSel ? "#facc15" : "#64748b";
+      ctx.lineWidth = isSel ? 4 : 2;
+      ctx.strokeRect(d.x, d.y, d.w, d.h);
+
+      ctx.fillStyle = isSel ? "#facc15" : "#f8fafc";
+      ctx.font = "bold 12px monospace";
+      ctx.fillText(d.name.toUpperCase(), d.x + 8, d.y + 19);
+      ctx.fillStyle = "#94a3b8";
+      ctx.font = "11px monospace";
+      ctx.fillText(`Rent: Ƀ${d.rent} | Traffic: ${d.traffic}`, d.x + 8, d.y + 35);
+
+      // Rival Building
+      const rival = G.rivals[idx % Math.max(1, G.rivals.length)];
+      if (rival) {
+        const rx = d.x + d.w - 46;
+        const ry = d.y + 46;
+        ctx.fillStyle = "#ef4444";
+        ctx.fillRect(rx, ry, 34, 38);
+        ctx.fillStyle = "#fecaca";
+        ctx.fillRect(rx + 6, ry + 6, 8, 8);
+        ctx.fillRect(rx + 20, ry + 6, 8, 8);
+        ctx.fillStyle = "#fff";
+        ctx.font = "bold 9px monospace";
+        ctx.fillText(rival.ticker, rx + 3, ry + 32);
+      }
+
+      // Player Stores
+      const myStores = G.locations.filter(l => l.district === d.name);
+      myStores.forEach((st, sIdx) => {
+        const bx = d.x + 12 + (sIdx * 42);
+        const by = d.y + 52;
+        ctx.fillStyle = "#22c55e";
+        ctx.fillRect(bx, by, 34, 34);
+        ctx.fillStyle = "#facc15";
+        ctx.fillRect(bx - 2, by - 6, 38, 6);
+        ctx.fillStyle = "#052e16";
+        ctx.fillRect(bx + 12, by + 18, 10, 16);
+        ctx.fillStyle = "#fff";
+        ctx.font = "bold 10px monospace";
+        ctx.fillText(`#${sIdx+1}`, bx + 8, by + 13);
+      });
+    });
+
+    // Cars
+    cars.forEach(c => {
+      if (c.dx) {
+        c.x += c.dx;
+        if (c.x > 745) c.x = 0;
+        if (c.x < 0) c.x = 745;
+        ctx.fillStyle = c.col;
+        ctx.fillRect(c.x, c.y, 14, 7);
+      } else {
+        c.y += c.dy;
+        if (c.y > 330) c.y = 0;
+        ctx.fillStyle = c.col;
+        ctx.fillRect(c.x, c.y, 7, 14);
+      }
+    });
+  }
+  requestAnimationFrame(animateMap);
+}
+animateMap();
+
+async function startGame() {
+  const btn = document.getElementById("launch-btn");
+  btn.innerText = "⏳ GROQ AI GENERATING WORLD...";
+  btn.disabled = true;
+
+  const biz_name = document.getElementById("b-name").value || "Neon Corp";
+  const concept = document.getElementById("b-concept").value || "Tech Startup";
+  const mode = document.getElementById("b-mode").value;
+
+  let ind = {
+    ticker: biz_name.slice(0,4).toUpperCase(),
+    product_name: "Signature Product",
+    secondary_product: "VIP Reserve Edition",
+    base_price: 24, unit_cost: 7, branch_label: "Branch",
+    rivals: [
+      {name: "Apex Syndicate", ticker: "APEX", price: 48.0, ceo: "Victor Sterling"},
+      {name: "Nova Dynamics", ticker: "NOVA", price: 31.0, ceo: "Kira Chen"},
+      {name: "ValueMart Corp", ticker: "VALU", price: 17.5, ceo: "Bob Vance"}
+    ],
+    custom_floors: ["Operations Command", "R&D Innovation Lab", "Investment Banking", "Global PR & Legal"],
+    vc_startups: [
+      {name: "ByteBite AI", pitch: "Smart neural vending machines", ask: 3000, equity: 15},
+      {name: "GreenGrid Drones", pitch: "Zero-emission autonomous delivery", ask: 6000, equity: 12},
+      {name: "SynthWave Media", pitch: "Holographic billboard ad network", ask: 4500, equity: 18}
+    ],
+    opening_headline: `${biz_name} opens with Ƀ5,000 Buckeroos!`
+  };
+
+  try {
+    const res = await fetch("/api/ai", {
+      method: "POST", headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({ type: "industry", biz_name, concept })
+    });
+    if (res.ok) {
+      const data = await res.json();
+      if (!data.error) ind = { ...ind, ...data };
+    }
+  } catch (e) {}
+
+  const cash = mode === "Sandbox" ? 10000000 : 5000;
+  G = {
+    founder: document.getElementById("f-name").value,
+    skin: document.getElementById("f-skin").value,
+    hair: document.getElementById("f-hair").value,
+    style: document.getElementById("f-hair-style").value,
+    suit: document.getElementById("f-suit").value,
+    glasses: document.getElementById("f-glasses").checked,
+    biz_name, concept, mode, ...ind,
+    buckeroos: cash, loan: 0, week: 1, brand: 18, board: 100,
+    is_public: false, ownership: 100, valuation: cash, last_net: 0,
+    rd_unlocked: false, selectedDistrict: 0, activeDilemma: null,
+    ticker_msg: ind.opening_headline,
+    log: [ind.opening_headline],
+    districts: [
+      {name: "Downtown Financial", rent: 1400, traffic: 95, wealth: 95, x: 14, y: 14, w: 392, h: 135},
+      {name: "Silicon Alley", rent: 1100, traffic: 85, wealth: 90, x: 454, y: 14, w: 288, h: 135},
+      {name: "University District", rent: 550, traffic: 90, wealth: 45, x: 14, y: 194, w: 235, h: 132},
+      {name: "Midtown Plaza", rent: 900, traffic: 82, wealth: 75, x: 260, y: 194, w: 146, h: 132},
+      {name: "Oakwood Suburbs", rent: 450, traffic: 60, wealth: 65, x: 454, y: 194, w: 288, h: 132}
+    ],
+    locations: [],
+    hq_floors: ["Lobby & CEO Penthouse"],
+    c_suite: { COO: false, CFO: false, CMO: false, CTO: false },
+    stocks: {},
+    vc_portfolio: []
+  };
+
+  document.getElementById("setup-screen").classList.add("hidden");
+  document.getElementById("game-screen").classList.remove("hidden");
+  document.getElementById("hud-avatar").innerHTML = avatarSVG(G.skin, G.hair, G.style, G.suit, G.glasses, 74);
+  renderAll();
+}
+
+function showTab(name, el) {
+  ["map", "ops", "hq", "fin", "ai"].forEach(t => document.getElementById("tab-" + t).classList.add("hidden"));
+  document.getElementById("tab-" + name).classList.remove("hidden");
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+  el.classList.add("active");
+}
+
+async function nextWeek() {
+  const btn = document.getElementById("next-wk-btn");
+  btn.disabled = true;
+  G.week++;
+  let rev = 0, exp = 0;
+  const cooMult = G.c_suite.COO ? 1.18 : 1.0;
+  const cmoMult = G.c_suite.CMO ? 1.25 : 1.0;
+  const ctoMult = G.c_suite.CTO ? 1.15 : 1.0;
+  const rdMult = G.rd_unlocked ? 1.20 : 1.0;
+
+  G.locations.forEach(loc => {
+    const priceRatio = G.base_price / Math.max(1, loc.price);
+    const demand = loc.traffic * (0.65 + G.brand/100) * (0.75 + (loc.quality/100)*ctoMult) * rdMult * Math.min(1.7, Math.max(0.35, Math.pow(priceRatio, 1.3)));
+    const cap = loc.staff * 48 * cooMult;
+    const sold = Math.floor(Math.min(demand, cap));
+    const lRev = sold * loc.price;
+    const lExp = sold * G.unit_cost + loc.staff * 220 + loc.rent + loc.marketing;
+    loc.sold = sold;
+    loc.profit = lRev - lExp;
+    rev += lRev; exp += lExp;
+    if (loc.marketing > 0) G.brand = Math.min(100, G.brand + (loc.marketing / 380) * cmoMult);
+  });
+
+  exp += G.hq_floors.length * 400;
+  Object.values(G.c_suite).forEach(h => { if (h) exp += 900; });
+  if (G.hq_floors.includes("Investment Banking")) rev += Math.floor(Math.max(0, G.buckeroos) * 0.015);
+  if (G.loan > 0) exp += Math.floor(G.loan * 0.02);
+
+  G.last_net = rev - exp;
+  G.buckeroos += G.last_net;
+  G.valuation = Math.max(5000, G.buckeroos + G.locations.length * 20000 + Math.max(0, G.last_net * 12));
+  G.rivals.forEach(r => r.price = Math.max(3, +(r.price * (0.93 + Math.random()*0.15)).toFixed(2)));
+  G.vc_portfolio.forEach(p => p.current_val = Math.floor(p.current_val * (0.88 + Math.random()*0.34)));
+
+  if (G.week % 3 === 0) {
+    try {
+      const res = await fetch("/api/ai", {
+        method: "POST", headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({ type: "crisis", state: { company: G.biz_name, concept: G.concept, week: G.week, buckeroos: G.buckeroos } })
+      });
+      if (res.ok) {
+        const ev = await res.json();
+        if (!ev.error && ev.title) G.activeDilemma = ev;
+      }
+    } catch (e) {}
+  }
+
+  if (G.mode === "Career" && G.valuation >= 1000000) {
+    G.ticker_msg = "🏆 CAREER VICTORY! You built a Ƀ1,000,000+ empire!";
+  } else if (G.mode !== "Sandbox" && G.buckeroos < -15000) {
+    G.ticker_msg = "💀 BANKRUPTCY! Creditors seized your assets!";
+  }
+  btn.disabled = false;
+  renderAll();
+}
+
+function resolveDilemma(choice) {
+  const ev = G.activeDilemma;
+  if (!ev) return;
+  if (choice === "A") {
+    G.buckeroos += (ev.option_a_cash || 0);
+    G.brand = Math.min(100, Math.max(0, G.brand + (ev.option_a_brand || 0)));
+    G.ticker_msg = ev.option_a_result;
+    G.log.unshift(`W${G.week}: ${ev.title} → ${ev.option_a_result}`);
+  } else {
+    G.buckeroos += (ev.option_b_cash || 0);
+    G.brand = Math.min(100, Math.max(0, G.brand + (ev.option_b_brand || 0)));
+    G.ticker_msg = ev.option_b_result;
+    G.log.unshift(`W${G.week}: ${ev.title} → ${ev.option_b_result}`);
+  }
+  G.activeDilemma = null;
+  renderAll();
+}
+
+function leaseLoc(idx) {
+  const d = G.districts[idx];
+  const cost = d.rent * 2;
+  if (G.buckeroos < cost) return alert("Not enough Buckeroos!");
+  G.buckeroos -= cost;
+  const count = G.locations.filter(l => l.district === d.name).length + 1;
+  G.locations.push({
+    name: `${d.name} #${count}`, district: d.name, rent: d.rent, traffic: d.traffic,
+    price: G.base_price, quality: 65, staff: 2, marketing: 150, sold: 0, profit: 0
+  });
+  G.ticker_msg = `GRAND OPENING! ${G.biz_name} opened ${d.name} #${count}!`;
+  renderAll();
+}
+
+function buildFloor(fl) {
+  if (G.buckeroos < 4000) return alert("Need Ƀ4,000 Buckeroos!");
+  G.buckeroos -= 4000;
+  G.hq_floors.push(fl);
+  G.ticker_msg = `HQ EXPANSION: ${G.biz_name} constructed ${fl}!`;
+  renderAll();
+}
+
+function unlockRD() {
+  if (G.buckeroos < 6500) return alert("Need Ƀ6,500 Buckeroos!");
+  G.buckeroos -= 6500;
+  G.rd_unlocked = true;
+  G.ticker_msg = `BREAKTHROUGH! ${G.biz_name} launched ${G.secondary_product} (+20% Demand)!`;
+  renderAll();
+}
+
+function buyoutRival(idx) {
+  const r = G.rivals[idx];
+  const cost = Math.floor(r.price * 1500);
+  if (G.buckeroos < cost) return alert(`Need Ƀ${cost.toLocaleString()} Buckeroos!`);
+  G.buckeroos -= cost;
+  G.brand = Math.min(100, G.brand + 20);
+  G.ticker_msg = `HOSTILE TAKEOVER! ${G.biz_name} acquired ${r.name}!`;
+  G.rivals.splice(idx, 1);
+  renderAll();
+}
+
+function fundVC(idx) {
+  const vc = G.vc_startups[idx];
+  if (G.buckeroos < vc.ask) return alert("Not enough Buckeroos!");
+  G.buckeroos -= vc.ask;
+  G.vc_portfolio.push({ name: vc.name, equity: vc.equity, current_val: vc.ask });
+  G.ticker_msg = `VC DEAL: ${G.biz_name} funded ${vc.name} for Ƀ${vc.ask.toLocaleString()}!`;
+  G.vc_startups.splice(idx, 1);
+  renderAll();
+}
+
+function exitVC(idx) {
+  const p = G.vc_portfolio[idx];
+  G.buckeroos += p.current_val;
+  G.ticker_msg = `VC EXIT: Sold ${p.name} stake for Ƀ${p.current_val.toLocaleString()}!`;
+  G.vc_portfolio.splice(idx, 1);
+  renderAll();
+}
+
+function setPreset(type) {
+  const inp = document.getElementById("ai-order-input");
+  const rName = G.rivals[0] ? G.rivals[0].name : "our top rival";
+  if (type === "leak") inp.value = `Leak embarrassing internal memos from ${rName} to the press`;
+  if (type === "viral") inp.value = `Pay a mega-influencer to livestream using our ${G.product_name} for 24 hours`;
+  if (type === "poach") inp.value = `Offer signing bonuses to poach top talent from ${rName}`;
+}
+
+async function sendAiOrder() {
+  const inp = document.getElementById("ai-order-input");
+  const order = inp.value.trim();
+  if (!order) return;
+  const btn = document.getElementById("ai-order-btn");
+  btn.innerText = "⏳ GROQ AI JUDGING..."; btn.disabled = true;
+
+  try {
+    const res = await fetch("/api/ai", {
+      method: "POST", headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({
+        type: "order", order,
+        state: { company: G.biz_name, concept: G.concept, buckeroos: G.buckeroos, locations: G.locations.length, brand: G.brand, week: G.week }
+      })
+    });
+    const out = await res.json();
+    if (out.error) {
+      alert("AI Error: " + out.error);
+    } else {
+      const cashD = out.buckeroos_change || 0;
+      const brandD = out.brand_change || 0;
+      G.buckeroos += cashD;
+      G.brand = Math.min(100, Math.max(0, G.brand + brandD));
+      G.valuation = Math.round(G.valuation * (out.stock_multiplier || 1));
+      G.ticker_msg = out.headline || "Executive order executed!";
+      G.log.unshift(`W${G.week}: ${out.headline} — ${out.outcome_detail} (Ƀ${cashD >= 0 ? '+' : ''}${cashD} | Brand ${brandD >= 0 ? '+' : ''}${brandD}%)`);
+      inp.value = "";
+    }
+  } catch (e) {
+    alert("Network error contacting /api/ai");
+  }
+  btn.innerText = "⚡ EXECUTE AI ORDER"; btn.disabled = false;
+  renderAll();
+}
+
+function renderAll() {
+  document.getElementById("hud-title").innerText = `${G.biz_name} [${G.ticker}]`;
+  document.getElementById("hud-sub").innerText = `CEO: ${G.founder} | Mode: ${G.mode} | ${G.is_public ? 'PUBLIC' : 'PRIVATE'} (${G.ownership}% Equity)`;
+  document.getElementById("news-ticker").innerText = `📰 ${G.ticker_msg}`;
+  document.getElementById("m-cash").innerText = `Ƀ${G.buckeroos.toLocaleString()}`;
+  document.getElementById("m-net").innerText = `${G.last_net >= 0 ? '+' : ''}Ƀ${G.last_net.toLocaleString()}/wk`;
+  document.getElementById("m-val").innerText = `Ƀ${G.valuation.toLocaleString()}`;
+  document.getElementById("m-share").innerText = `Ƀ${(G.valuation/100000).toFixed(2)}/sh`;
+  document.getElementById("m-week").innerText = `W${G.week} (Q${Math.floor((G.week-1)/12)+1})`;
+  document.getElementById("m-owner").innerText = `${G.ownership}% Owned`;
+  document.getElementById("m-brand").innerText = `${G.brand.toFixed(1)}%`;
+  document.getElementById("m-locs").innerText = `${G.locations.length} ${G.branch_label}s`;
+  document.getElementById("m-prod").innerText = G.product_name;
+
+  // Dilemma Banner
+  const dBox = document.getElementById("dilemma-box");
+  if (G.activeDilemma) {
+    dBox.classList.remove("hidden");
+    dBox.innerHTML = `<h3>🚨 BREAKING DILEMMA: ${G.activeDilemma.title}</h3>
+      <p>${G.activeDilemma.description}</p>
+      <button class="gold" onclick="resolveDilemma('A')">⚡ ${G.activeDilemma.option_a_label}</button>
+      <button onclick="resolveDilemma('B')">🛡️ ${G.activeDilemma.option_b_label}</button>`;
+  } else {
+    dBox.classList.add("hidden");
+  }
+
+  // District Inspector
+  const d = G.districts[G.selectedDistrict];
+  const rivalHere = G.rivals[G.selectedDistrict % Math.max(1, G.rivals.length)];
+  const ownedHere = G.locations.filter(l => l.district === d.name).length;
+  document.getElementById("district-inspector").innerHTML = `
+    <div class="card">
+      <h3>📍 ${d.name.toUpperCase()}</h3>
+      <div>Weekly Rent: <b>Ƀ${d.rent.toLocaleString()}</b></div>
+      <div>Foot Traffic: <b>${d.traffic}/100</b></div>
+      <div>District Wealth: <b>${d.wealth}/100</b></div>
+      <div>Rival Presence: <b style="color:#f87171;">${rivalHere ? rivalHere.name : 'None'}</b></div>
+      <div>Your ${G.branch_label}s: <b style="color:#4ade80;">${ownedHere}</b></div>
+      <button class="green" style="width:100%; margin-top:12px;" onclick="leaseLoc(${G.selectedDistrict})">🏗️ LEASE ${G.branch_label.toUpperCase()} (Ƀ${(d.rent*2).toLocaleString()})</button>
+    </div>`;
+
+  // Store Operations
+  document.getElementById("tab-ops").innerHTML = `<h2>🏪 ${G.branch_label.toUpperCase()} OPERATIONS</h2>` +
+    (G.locations.length === 0 ? `<p>Click any district on the Interactive City Map to open your first ${G.branch_label}!</p>` :
+    G.locations.map((l, i) => `
+      <div class="card">
+        <h3>📍 ${l.name} — Net: Ƀ${l.profit.toLocaleString()}/wk (${l.sold} sold)</h3>
+        <div class="grid-5">
+          <div>Price (Ƀ)<input type="number" value="${l.price}" onchange="G.locations[${i}].price=+this.value"></div>
+          <div>Quality %<input type="number" min="10" max="100" value="${l.quality}" onchange="G.locations[${i}].quality=+this.value"></div>
+          <div>Ad Spend/wk<input type="number" step="50" value="${l.marketing}" onchange="G.locations[${i}].marketing=+this.value"></div>
+          <div>Staff: ${l.staff} (Ƀ${l.staff*220}/wk)<br>
+            <button onclick="G.locations[${i}].staff++;renderAll()">+Hire</button>
+            <button class="red" onclick="if(G.locations[${i}].staff>1){G.locations[${i}].staff--;renderAll()}">-Fire</button>
+          </div>
+          <div><br><button class="red" onclick="G.locations.splice(${i},1);renderAll()">🗑️ Close</button></div>
+        </div>
+      </div>`).join(""));
+
+  // HQ, R&D & C-Suite
+  const availFloors = G.custom_floors.filter(f => !G.hq_floors.includes(f));
+  document.getElementById("tab-hq").innerHTML = `<div class="grid-2">
+    <div>
+      <h2>🏢 HQ SKYSCRAPER FLOORS</h2>
+      ${G.hq_floors.slice().reverse().map(f => `<div class="card">🧱 ${f}</div>`).join("")}
+      ${availFloors.map(f => `<button class="gold" onclick="buildFloor('${f.replace(/'/g,"\\'")}')">🏗️ Build ${f} (Ƀ4,000)</button>`).join("")}
+      <h2 style="margin-top:16px;">🔬 R&D PRODUCT LAUNCH</h2>
+      ${!G.rd_unlocked ? `<p>Research <b>${G.secondary_product}</b> (+20% Global Demand)</p><button class="green" onclick="unlockRD()">🧪 RESEARCH & LAUNCH (Ƀ6,500)</button>` : `<p style="color:#4ade80;">✅ ${G.secondary_product} Active (+20% Demand)</p>`}
+    </div>
+    <div>
+      <h2>👔 C-SUITE EXECUTIVES (Ƀ900/wk)</h2>
+      ${["COO", "CFO", "CMO", "CTO"].map(r => `<div class="card">${r}: <b>${G.c_suite[r] ? "HIRED" : "VACANT"}</b>
+        <button onclick="G.c_suite['${r}']=!G.c_suite['${r}'];renderAll()">${G.c_suite[r] ? "Fire" : "Hire"}</button></div>`).join("")}
+    </div>
+  </div>`;
+
+  // Wall St, VC & M&A
+  document.getElementById("tab-fin").innerHTML = `<div class="grid-3">
+    <div class="card">
+      <h2>🏦 BANK & IPO</h2>
+      <p>Debt: <b>Ƀ${G.loan.toLocaleString()}</b> (2%/wk)</p>
+      <button onclick="G.buckeroos+=5000;G.loan+=5000;renderAll()">Loan Ƀ5,000</button>
+      <button onclick="G.buckeroos+=25000;G.loan+=25000;renderAll()">Loan Ƀ25,000</button>
+      ${G.loan > 0 ? `<button class="green" onclick="const p=Math.min(2500,G.loan,Math.max(0,G.buckeroos));G.buckeroos-=p;G.loan-=p;renderAll()">Repay Ƀ2,500</button>` : ""}
+      <hr>
+      ${!G.is_public ? `<p>Go Public at Ƀ25,000 Valuation!</p><button class="gold" onclick="if(G.valuation>=25000){const r=Math.floor(G.valuation*0.3);G.buckeroos+=r;G.ownership-=30;G.is_public=true;G.ticker_msg='IPO BELL! Raised Ƀ'+r.toLocaleString();renderAll();}else alert('Need Ƀ25,000 Valuation!');">🔔 LAUNCH IPO</button>` : `<p style="color:#4ade80;">PUBLIC [${G.ticker}]</p>`}
+    </div>
+    <div class="card">
+      <h2>📊 RIVAL STOCKS & M&A</h2>
+      ${G.rivals.map((r, i) => `<div><b>${r.name} [${r.ticker}]</b>: Ƀ${r.price} (Own: ${G.stocks[r.ticker]||0})<br>
+        <button onclick="const c=Math.round(${r.price}*10);if(G.buckeroos>=c){G.buckeroos-=c;G.stocks['${r.ticker}']=(G.stocks['${r.ticker}']||0)+10;renderAll();}">Buy 10</button>
+        <button class="red" onclick="if((G.stocks['${r.ticker}']||0)>=10){G.buckeroos+=Math.round(${r.price}*10);G.stocks['${r.ticker}']-=10;renderAll();}">Sell 10</button>
+        <button class="gold" onclick="buyoutRival(${i})">Buyout Ƀ${Math.floor(r.price*1.5)}k</button>
+      </div><hr>`).join("")}
+    </div>
+    <div class="card">
+      <h2>🚀 VENTURE CAPITAL</h2>
+      ${G.vc_startups.map((v, i) => `<div><b>${v.name}</b>: ${v.pitch}<br>Ask: Ƀ${v.ask.toLocaleString()} (${v.equity}%)
+        <button class="green" onclick="fundVC(${i})">Fund</button></div><hr>`).join("")}
+      ${G.vc_portfolio.map((p, i) => `<div>📈 <b>${p.name}</b>: Ƀ${p.current_val.toLocaleString()}
+        <button class="gold" onclick="exitVC(${i})">Cash Out</button></div>`).join("")}
+    </div>
+  </div>`;
+
+  // AI Feed
+  document.getElementById("ai-feed").innerHTML = G.log.slice(0, 10).map(item => `<div class="card">${item}</div>`).join("");
+}
+</script>
+</body>
+</html>
