@@ -1,6 +1,10 @@
 # main.py
 import os
 import sys
+
+# Fix ALSA "cannot find card '0'" on Linux servers / Chromebooks without sound cards
+os.environ.setdefault("SDL_AUDIODRIVER", "dummy")
+
 import pygame
 from groq import Groq
 from config import SCREEN_WIDTH, SCREEN_HEIGHT, FPS, COLORS
