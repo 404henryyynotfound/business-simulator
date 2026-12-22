@@ -11,9 +11,9 @@
     :root {
       --bg-base: #070b14;
       --bg-elevated: #0e1626;
-      --bg-card: rgba(17, 27, 46, 0.74);
+      --bg-card: rgba(17, 27, 46, 0.76);
       --border-subtle: rgba(148, 163, 184, 0.14);
-      --border-glow: rgba(56, 189, 248, 0.38);
+      --border-glow: rgba(56, 189, 248, 0.4);
       --text-primary: #f1f5f9;
       --text-secondary: #94a3b8;
       --text-muted: #64748b;
@@ -34,9 +34,9 @@
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       background:
-        radial-gradient(circle at 12% 10%, rgba(56, 189, 248, 0.13), transparent 42%),
-        radial-gradient(circle at 88% 18%, rgba(129, 140, 248, 0.13), transparent 45%),
-        radial-gradient(circle at 50% 90%, rgba(16, 185, 129, 0.06), transparent 50%),
+        radial-gradient(circle at 12% 10%, rgba(56, 189, 248, 0.14), transparent 42%),
+        radial-gradient(circle at 88% 18%, rgba(129, 140, 248, 0.14), transparent 45%),
+        radial-gradient(circle at 50% 90%, rgba(16, 185, 129, 0.07), transparent 50%),
         var(--bg-base);
       color: var(--text-primary);
       min-height: 100vh;
@@ -75,7 +75,7 @@
     }
 
     .btn:hover:not(:disabled) {
-      background: rgba(51, 65, 85, 0.95);
+      background: rgba(51, 65, 85, 0.96);
       border-color: var(--accent-blue);
       transform: translateY(-1px);
     }
@@ -112,6 +112,12 @@
       background: linear-gradient(135deg, #d97706, #f59e0b);
       border-color: rgba(245, 158, 11, 0.55);
       color: #090d16;
+    }
+
+    .btn-purple {
+      background: linear-gradient(135deg, #7e22ce, #a855f7);
+      border-color: rgba(168, 85, 247, 0.55);
+      color: #fff;
     }
 
     .btn-sm {
@@ -168,11 +174,17 @@
       border-color: rgba(244, 63, 94, 0.32);
     }
 
+    .badge-purple {
+      background: rgba(168, 85, 247, 0.16);
+      color: #d8b4fe;
+      border-color: rgba(168, 85, 247, 0.35);
+    }
+
     /* Setup Screen */
     #setup-screen {
-      max-width: 1140px;
-      margin: 28px auto;
-      padding: 0 20px 52px;
+      max-width: 1160px;
+      margin: 26px auto;
+      padding: 0 20px 56px;
     }
 
     .setup-grid {
@@ -183,9 +195,7 @@
     }
 
     @media (max-width: 900px) {
-      .setup-grid {
-        grid-template-columns: 1fr;
-      }
+      .setup-grid { grid-template-columns: 1fr; }
     }
 
     .mode-cards {
@@ -195,9 +205,7 @@
     }
 
     @media (max-width: 640px) {
-      .mode-cards {
-        grid-template-columns: 1fr;
-      }
+      .mode-cards { grid-template-columns: 1fr; }
     }
 
     .mode-card {
@@ -253,7 +261,7 @@
       justify-content: space-between;
       gap: 12px;
       padding: 12px 20px;
-      background: rgba(7, 11, 20, 0.9);
+      background: rgba(7, 11, 20, 0.92);
       backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border-subtle);
     }
@@ -290,32 +298,29 @@
       gap: 4px;
       padding: 10px 20px 0;
       border-bottom: 1px solid var(--border-subtle);
-      background: rgba(10, 16, 29, 0.65);
+      background: rgba(10, 16, 29, 0.68);
     }
 
     .tab-btn {
-      padding: 10px 16px;
+      padding: 10px 15px;
       border: none;
       border-bottom: 2px solid transparent;
       background: transparent;
       color: var(--text-secondary);
       font-weight: 600;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       cursor: pointer;
       transition: color 0.15s ease, border-color 0.15s ease;
     }
 
-    .tab-btn:hover {
-      color: var(--text-primary);
-    }
-
+    .tab-btn:hover { color: var(--text-primary); }
     .tab-btn.active {
       color: var(--accent-blue);
       border-bottom-color: var(--accent-blue);
     }
 
     .main-content {
-      max-width: 1440px;
+      max-width: 1460px;
       width: 100%;
       margin: 0 auto;
       padding: 20px;
@@ -327,9 +332,7 @@
       animation: fadeIn 0.18s ease;
     }
 
-    .tab-panel.active {
-      display: block;
-    }
+    .tab-panel.active { display: block; }
 
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(4px); }
@@ -348,7 +351,7 @@
       gap: 18px;
     }
 
-    @media (max-width: 1060px) {
+    @media (max-width: 1080px) {
       .grid-3 { grid-template-columns: 1fr 1fr; }
     }
 
@@ -356,9 +359,7 @@
       .grid-2, .grid-3 { grid-template-columns: 1fr; }
     }
 
-    .card-pad {
-      padding: 18px;
-    }
+    .card-pad { padding: 18px; }
 
     .section-title {
       font-size: 1rem;
@@ -383,9 +384,7 @@
     }
 
     @media (max-width: 640px) {
-      .floorplan-grid {
-        grid-template-columns: repeat(3, 1fr);
-      }
+      .floorplan-grid { grid-template-columns: repeat(3, 1fr); }
     }
 
     .floor-tile {
@@ -414,7 +413,6 @@
       background: linear-gradient(160deg, rgba(30, 58, 95, 0.7), rgba(15, 23, 42, 0.92));
     }
 
-    /* Skyscraper Stack */
     .tower-stack {
       display: flex;
       flex-direction: column-reverse;
@@ -432,7 +430,6 @@
       gap: 12px;
     }
 
-    /* Canvas */
     #city-canvas {
       width: 100%;
       height: 430px;
@@ -443,9 +440,8 @@
       cursor: pointer;
     }
 
-    /* Feed & Toast */
     .news-feed {
-      max-height: 290px;
+      max-height: 295px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
@@ -486,11 +482,10 @@
       animation: fadeIn 0.18s ease;
     }
 
-    /* Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(3, 7, 18, 0.78);
+      background: rgba(3, 7, 18, 0.8);
       backdrop-filter: blur(6px);
       z-index: 80;
       display: none;
@@ -499,18 +494,16 @@
       padding: 20px;
     }
 
-    .modal-backdrop.open {
-      display: flex;
-    }
+    .modal-backdrop.open { display: flex; }
 
     .modal-box {
       width: 100%;
-      max-width: 540px;
+      max-width: 580px;
       padding: 24px;
       border-radius: 18px;
       background: #0e1729;
       border: 1px solid var(--border-glow);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72);
     }
 
     table {
@@ -543,11 +536,12 @@
         <h1 style="font-size:2rem; font-weight:800; margin-top:6px; letter-spacing:-0.02em;">
           Business Simulator <span style="color:var(--accent-blue);">2026</span>
         </h1>
-        <p style="color:var(--text-secondary); font-size:0.95rem; max-width:720px;">
-          Build an empire from scratch or command millions—fly your private jet across cities, design interiors, outsmart AI rivals, and issue wild executive orders.
+        <p style="color:var(--text-secondary); font-size:0.95rem; max-width:740px;">
+          Build a global enterprise from scratch or command millions—fly your private jet, design interiors, navigate 28+ good &amp; bad scenarios, outsmart AI rivals, and run wild executive orders.
         </p>
       </div>
-      <div style="display:flex; gap:10px;">
+      <div style="display:flex; flex-wrap:wrap; gap:10px;">
+        <button type="button" class="btn" id="setup-tutorial-btn">? Guide</button>
         <button type="button" class="btn" id="setup-load-btn">Load Saved Game</button>
         <button type="button" class="btn btn-primary" id="start-empire-btn">Launch Empire →</button>
       </div>
@@ -695,7 +689,8 @@
         </div>
       </div>
 
-      <div style="display:flex; gap:8px;">
+      <div style="display:flex; flex-wrap:wrap; gap:8px;">
+        <button type="button" class="btn btn-sm" id="hud-tutorial-btn">? Tutorial</button>
         <button type="button" class="btn btn-sm" id="save-game-btn">Save</button>
         <button type="button" class="btn btn-sm" id="load-game-btn">Load</button>
         <button type="button" class="btn btn-sm" id="new-game-btn">New</button>
@@ -724,7 +719,7 @@
           </div>
 
           <div class="glass card-pad">
-            <div class="section-title">Product &amp; Pricing</div>
+            <div class="section-title">Product Menu &amp; Pricing</div>
             <div style="font-size:0.86rem; color:var(--text-secondary);">
               Primary: <strong id="ov-primary-prod" style="color:var(--text-primary);"></strong><br />
               Secondary: <strong id="ov-secondary-prod" style="color:var(--text-primary);"></strong>
@@ -739,10 +734,10 @@
           </div>
 
           <div class="glass card-pad">
-            <div class="section-title">Quick Actions</div>
+            <div class="section-title">Quick Actions &amp; Scenarios</div>
             <div style="display:flex; flex-wrap:wrap; gap:8px;">
               <button type="button" class="btn btn-sm btn-primary" id="open-branch-btn">+ Open Branch Here</button>
-              <button type="button" class="btn btn-sm btn-amber" id="trigger-crisis-btn">⚡ AI Crisis Event</button>
+              <button type="button" class="btn btn-sm btn-amber" id="trigger-crisis-btn">⚡ Scenario Event (28+)</button>
               <button type="button" class="btn btn-sm" id="marketing-push-btn">📣 PR Campaign (Ƀ1,500)</button>
             </div>
             <div id="mode-goal-banner" class="mono" style="font-size:0.76rem; color:var(--text-secondary); margin-top:10px;"></div>
@@ -849,7 +844,10 @@
       <section class="tab-panel" id="tab-people">
         <div class="grid-2" style="align-items:start;">
           <div class="glass card-pad">
-            <div class="section-title">AI Rival Corporations</div>
+            <div class="section-title">
+              <span>AI Rival Corporations</span>
+              <button type="button" class="btn btn-sm btn-purple" id="regen-rivals-btn">✨ AI Scout New Rivals (Ƀ1,200)</button>
+            </div>
             <div id="rivals-list" style="display:flex; flex-direction:column; gap:12px;"></div>
           </div>
 
@@ -940,7 +938,7 @@
   <div id="toast-container"></div>
 
   <script>
-    const STORAGE_KEY = 'biz_sim_2026_save_v1';
+    const STORAGE_KEY = 'biz_sim_2026_save_v2';
 
     const SKIN_TONES = ['#f5cba7', '#e0ac69', '#c68642', '#8d5524', '#5c3818', '#fde2cf'];
     const HAIR_COLORS = ['#1e293b', '#4a2c18', '#92400e', '#d97706', '#94a3b8', '#38bdf8'];
@@ -1024,11 +1022,380 @@
       { id: 'eco_grid', name: 'Zero-Waste Microgrid', cost: 12000, profitBoost: 0.18, brandBoost: 8, done: false, desc: 'Improves unit margins by 18% and adds +8 brand.' }
     ];
 
+    // 28 Distinct Good & Bad Scenarios (mix of positive windfalls, mixed choices, and tough challenges)
+    const SCENARIO_POOL = [
+      {
+        tone: 'good',
+        title: 'National Lifestyle Award Nominee',
+        description: 'A major design magazine names your flagship space a top pick for modern hospitality and work.',
+        option_a_label: 'Host VIP Press Showcase (-Ƀ1,200, +10 Brand)',
+        option_a_cash: -1200,
+        option_a_brand: 10,
+        option_a_result: 'Editors rave about the atmosphere and your brand surges.',
+        option_b_label: 'Run Gratitude Loyalty Drop (+Ƀ1,800, +5 Brand)',
+        option_b_cash: 1800,
+        option_b_brand: 5,
+        option_b_result: 'Regulars flock in and boost immediate cash flow.'
+      },
+      {
+        tone: 'good',
+        title: 'Viral Creator Spotlight',
+        description: 'A popular lifestyle creator films a surprise tour of your location and posts it to millions of followers.',
+        option_a_label: 'Launch Limited Creator Bundle (+Ƀ3,200, +8 Brand)',
+        option_a_cash: 3200,
+        option_a_brand: 8,
+        option_a_result: 'The bundle sells out in hours with big buzz.',
+        option_b_label: 'Reinvest Into Community Giveaway (-Ƀ1,000, +12 Brand)',
+        option_b_cash: -1000,
+        option_b_brand: 12,
+        option_b_result: 'Fans love the generosity and share clips nonstop.'
+      },
+      {
+        tone: 'good',
+        title: 'City Tourism Grant',
+        description: 'Local commerce officials award a modernization grant to lively downtown businesses.',
+        option_a_label: 'Claim Full Modernization Grant (+Ƀ4,500, +4 Brand)',
+        option_a_cash: 4500,
+        option_a_brand: 4,
+        option_a_result: 'Grant funds land cleanly in your operating account.',
+        option_b_label: 'Pair With Neighborhood Street Fair (-Ƀ1,500, +11 Brand)',
+        option_b_cash: -1500,
+        option_b_brand: 11,
+        option_b_result: 'The street fair turns your branch into a local landmark.'
+      },
+      {
+        tone: 'good',
+        title: 'Corporate Retreat Bulk Order',
+        description: 'A fast-growing tech firm wants to book recurring catering and sessions for its team.',
+        option_a_label: 'Sign Annual Priority Contract (+Ƀ5,500, +5 Brand)',
+        option_a_cash: 5500,
+        option_a_brand: 5,
+        option_a_result: 'A steady bulk contract locks in strong revenue.',
+        option_b_label: 'Offer Custom Experience Package (+Ƀ3,800, +9 Brand)',
+        option_b_cash: 3800,
+        option_b_brand: 9,
+        option_b_result: 'The custom touch wins glowing word-of-mouth.'
+      },
+      {
+        tone: 'good',
+        title: 'Supplier Bulk Rebate',
+        description: 'Your primary supplier hits an efficiency milestone and passes a rebate back to partners.',
+        option_a_label: 'Take Cash Rebate Check (+Ƀ2,900)',
+        option_a_cash: 2900,
+        option_a_brand: 2,
+        option_a_result: 'Easy cash boost straight to reserves.',
+        option_b_label: 'Convert Into Customer Perks (-Ƀ600, +8 Brand)',
+        option_b_cash: -600,
+        option_b_brand: 8,
+        option_b_result: 'Customers enjoy upgraded perks all week.'
+      },
+      {
+        tone: 'good',
+        title: 'Festival Weekend Foot Traffic Surge',
+        description: 'A weekend arts and music festival draws huge crowds past your storefronts.',
+        option_a_label: 'Extended Pop-Up Hours (+Ƀ4,000, +6 Brand)',
+        option_a_cash: 4000,
+        option_a_brand: 6,
+        option_a_result: 'Late-night crowds keep registers ringing.',
+        option_b_label: 'Pop-Up Hydration & Lounge Booth (+Ƀ2,400, +9 Brand)',
+        option_b_cash: 2400,
+        option_b_brand: 9,
+        option_b_result: 'Festival-goers praise the welcoming vibe.'
+      },
+      {
+        tone: 'good',
+        title: 'University Innovation Partnership',
+        description: 'A nearby university invites your brand to co-host a student showcase.',
+        option_a_label: 'Sponsor Showcase & Mentorship (-Ƀ1,400, +11 Brand)',
+        option_a_cash: -1400,
+        option_a_brand: 11,
+        option_a_result: 'Young talent and students become loyal advocates.',
+        option_b_label: 'Co-Branded Merch Drop (+Ƀ2,600, +6 Brand)',
+        option_b_cash: 2600,
+        option_b_brand: 6,
+        option_b_result: 'Campus pre-orders beat expectations.'
+      },
+      {
+        tone: 'good',
+        title: 'Best Workplace Shortlist',
+        description: 'Industry reviewers spotlight your team culture and modern workspace design.',
+        option_a_label: 'Publish Culture Playbook (+4 Brand)',
+        option_a_cash: 0,
+        option_a_brand: 4,
+        option_a_result: 'Candidates and partners take notice at zero cost.',
+        option_b_label: 'Team Appreciation Bonus (-Ƀ1,800, +9 Brand)',
+        option_b_cash: -1800,
+        option_b_brand: 9,
+        option_b_result: 'High energy across branches boosts service.'
+      },
+      {
+        tone: 'good',
+        title: 'Sunny Weather Streak',
+        description: 'Mild, sunny weather brings out strolling shoppers across every district.',
+        option_a_label: 'Outdoor Patio Push (+Ƀ2,700, +4 Brand)',
+        option_a_cash: 2700,
+        option_a_brand: 4,
+        option_a_result: 'Walk-in traffic climbs steadily.',
+        option_b_label: 'Seasonal Refresh Special (+Ƀ1,900, +7 Brand)',
+        option_b_cash: 1900,
+        option_b_brand: 7,
+        option_b_result: 'Seasonal specials become an instant hit.'
+      },
+      {
+        tone: 'good',
+        title: 'Angel Investor Praise',
+        description: 'A respected angel investor publicly praises your brisk expansion pace.',
+        option_a_label: 'Host Investor Open House (-Ƀ1,100, +8 Brand)',
+        option_a_cash: -1100,
+        option_a_brand: 8,
+        option_a_result: 'Market confidence rises noticeably.',
+        option_b_label: 'Stay Heads-Down & Collect (+Ƀ1,500, +3 Brand)',
+        option_b_cash: 1500,
+        option_b_brand: 3,
+        option_b_result: 'Steady execution keeps momentum smooth.'
+      },
+      {
+        tone: 'warn',
+        title: 'Transit Line Maintenance',
+        description: 'Weekend rail repairs slow down commuters near one of your main corridors.',
+        option_a_label: 'Offer Shuttle / Delivery Credit (-Ƀ1,600, +3 Brand)',
+        option_a_cash: -1600,
+        option_a_brand: 3,
+        option_a_result: 'Loyal customers stick around despite detours.',
+        option_b_label: 'Trim Short-Term Promo Spend (+Ƀ1,100, -3 Brand)',
+        option_b_cash: 1100,
+        option_b_brand: -3,
+        option_b_result: 'You save cash while foot traffic dips slightly.'
+      },
+      {
+        tone: 'warn',
+        title: 'Rival Flash Discount',
+        description: 'A competitor slashes prices on basic items for a weekend promotion.',
+        option_a_label: 'Match Discount Briefly (-Ƀ1,800, +2 Brand)',
+        option_a_cash: -1800,
+        option_a_brand: 2,
+        option_a_result: 'You hold your customer base without losing face.',
+        option_b_label: 'Double Down on Quality (-Ƀ700, +5 Brand)',
+        option_b_cash: -700,
+        option_b_brand: 5,
+        option_b_result: 'Shoppers who value quality stay with you.'
+      },
+      {
+        tone: 'warn',
+        title: 'Equipment Calibration Alert',
+        description: 'Sensors flag that flagship machines need recalibration before peak hours.',
+        option_a_label: 'After-Hours Tech Tune-Up (-Ƀ1,500, +4 Brand)',
+        option_a_cash: -1500,
+        option_a_brand: 4,
+        option_a_result: 'Peak service runs smoothly with zero glitches.',
+        option_b_label: 'Quick DIY Reset (+Ƀ400, -4 Brand)',
+        option_b_cash: 400,
+        option_b_brand: -4,
+        option_b_result: 'Minor hiccups happen during busy rushes.'
+      },
+      {
+        tone: 'warn',
+        title: 'Packaging Redesign Debate',
+        description: 'Your team proposes switching to sturdier eco-friendly packaging.',
+        option_a_label: 'Adopt Eco Packaging Now (-Ƀ2,100, +8 Brand)',
+        option_a_cash: -2100,
+        option_a_brand: 8,
+        option_a_result: 'Customers applaud the cleaner look and feel.',
+        option_b_label: 'Phase In Gradually (-Ƀ800, +3 Brand)',
+        option_b_cash: -800,
+        option_b_brand: 3,
+        option_b_result: 'Balanced rollout keeps costs predictable.'
+      },
+      {
+        tone: 'warn',
+        title: 'Late-Night Noise Inquiry',
+        description: 'Neighbors ask for quieter closing routines around late-evening hours.',
+        option_a_label: 'Soundproofing & Early Wind-Down (-Ƀ1,700, +4 Brand)',
+        option_a_cash: -1700,
+        option_a_brand: 4,
+        option_a_result: 'Neighborhood relations stay friendly.',
+        option_b_label: 'Keep Hours & Add Patio Mats (-Ƀ900, -2 Brand)',
+        option_b_cash: -900,
+        option_b_brand: -2,
+        option_b_result: 'A few neighbors grumble, though hours stay open.'
+      },
+      {
+        tone: 'warn',
+        title: 'Seasonal Menu Shift',
+        description: 'Customer tastes are shifting toward lighter seasonal options.',
+        option_a_label: 'Launch Seasonal Line (-Ƀ1,300, +7 Brand)',
+        option_a_cash: -1300,
+        option_a_brand: 7,
+        option_a_result: 'Fresh offerings spark repeat visits.',
+        option_b_label: 'Keep Classic Core Only (+Ƀ900, -2 Brand)',
+        option_b_cash: 900,
+        option_b_brand: -2,
+        option_b_result: 'Classic fans are happy, trend-seekers less so.'
+      },
+      {
+        tone: 'warn',
+        title: 'Software Patch Rollout',
+        description: 'Your point-of-sale system needs a major security and speed update.',
+        option_a_label: 'Hire Priority Rollout Crew (-Ƀ1,400, +4 Brand)',
+        option_a_cash: -1400,
+        option_a_brand: 4,
+        option_a_result: 'Checkout speeds improve with zero downtime.',
+        option_b_label: 'Run Off-Peak Auto-Update (-Ƀ300, +1 Brand)',
+        option_b_cash: -300,
+        option_b_brand: 1,
+        option_b_result: 'Update finishes cleanly overnight.'
+      },
+      {
+        tone: 'warn',
+        title: 'Influencer Sponsorship Pitch',
+        description: 'A mid-sized niche creator offers a sponsored segment at a steep rate.',
+        option_a_label: 'Sponsor Targeted Segment (-Ƀ2,000, +6 Brand)',
+        option_a_cash: -2000,
+        option_a_brand: 6,
+        option_a_result: 'Right audience clicks through and visits.',
+        option_b_label: 'Decline & Save Budget (+Ƀ1,000, 0 Brand)',
+        option_b_cash: 1000,
+        option_b_brand: 0,
+        option_b_result: 'You keep cash intact for future moves.'
+      },
+      {
+        tone: 'bad',
+        title: 'Port & Freight Delay',
+        description: 'A shipping bottleneck delays incoming stock by three days.',
+        option_a_label: 'Air-Freight Urgent Stock (-Ƀ3,400, +3 Brand)',
+        option_a_cash: -3400,
+        option_a_brand: 3,
+        option_a_result: 'Shelves stay stocked despite the delay.',
+        option_b_label: 'Ration Inventory & Apologize (-Ƀ1,100, -6 Brand)',
+        option_b_cash: -1100,
+        option_b_brand: -6,
+        option_b_result: 'Shortages frustrate some walk-in guests.'
+      },
+      {
+        tone: 'bad',
+        title: 'Heavy Storm & Power Flicker',
+        description: 'A fierce storm knocks out street lights and slows downtown foot traffic.',
+        option_a_label: 'Run Backup Power & Hot Drinks (-Ƀ2,200, +5 Brand)',
+        option_a_cash: -2200,
+        option_a_brand: 5,
+        option_a_result: 'Stranded locals remember your warm welcome.',
+        option_b_label: 'Close Early & Cut Overtime (-Ƀ1,200, -4 Brand)',
+        option_b_cash: -1200,
+        option_b_brand: -4,
+        option_b_result: 'Early closure trims expenses but slows sales.'
+      },
+      {
+        tone: 'bad',
+        title: 'Aggressive Rival Smear Ad',
+        description: 'A rival runs a sharp ad questioning your rapid growth speed.',
+        option_a_label: 'Independent Quality Audit & PR (-Ƀ2,600, +6 Brand)',
+        option_a_cash: -2600,
+        option_a_brand: 6,
+        option_a_result: 'Transparent numbers turn the narrative in your favor.',
+        option_b_label: 'Ignore & Focus on Operations (-Ƀ500, -5 Brand)',
+        option_b_cash: -500,
+        option_b_brand: -5,
+        option_b_result: 'The claim lingers briefly in online threads.'
+      },
+      {
+        tone: 'bad',
+        title: 'HVAC & Cooling Breakdown',
+        description: 'Air conditioning struggles during a warm afternoon rush.',
+        option_a_label: 'Emergency Repair Dispatch (-Ƀ2,800, +2 Brand)',
+        option_a_cash: -2800,
+        option_a_brand: 2,
+        option_a_result: 'Techs fix the unit before evening crowds arrive.',
+        option_b_label: 'Portable Fans & Cold Treats (-Ƀ1,200, -5 Brand)',
+        option_b_cash: -1200,
+        option_b_brand: -5,
+        option_b_result: 'It stays warm inside, though treats soften the blow.'
+      },
+      {
+        tone: 'bad',
+        title: 'Key Specialist Poach Attempt',
+        description: 'A rival dangles a big offer to lure away one of your experienced leads.',
+        option_a_label: 'Counter With Retention Package (-Ƀ2,500, +5 Brand)',
+        option_a_cash: -2500,
+        option_a_brand: 5,
+        option_a_result: 'Your lead stays put and morale holds strong.',
+        option_b_label: 'Wish Them Well & Promote Within (-Ƀ800, -4 Brand)',
+        option_b_cash: -800,
+        option_b_brand: -4,
+        option_b_result: 'A rising teammate steps up after a brief dip.'
+      },
+      {
+        tone: 'bad',
+        title: 'Raw Material Price Spike',
+        description: 'Commodity prices jump unexpectedly across the region.',
+        option_a_label: 'Absorb Cost & Protect Guests (-Ƀ2,900, +4 Brand)',
+        option_a_cash: -2900,
+        option_a_brand: 4,
+        option_a_result: 'Customers appreciate steady prices.',
+        option_b_label: 'Lock Forward Contract (-Ƀ1,600, -2 Brand)',
+        option_b_cash: -1600,
+        option_b_brand: -2,
+        option_b_result: 'Future costs are capped after an initial hit.'
+      },
+      {
+        tone: 'bad',
+        title: 'City Permit Inspection Backlog',
+        description: 'Paperwork delays slow down a planned expansion permit.',
+        option_a_label: 'Expedite Compliance Filing (-Ƀ1,900, +2 Brand)',
+        option_a_cash: -1900,
+        option_a_brand: 2,
+        option_a_result: 'Paperwork clears quickly with zero fines.',
+        option_b_label: 'Wait in Standard Queue (-Ƀ400, -3 Brand)',
+        option_b_cash: -400,
+        option_b_brand: -3,
+        option_b_result: 'Timeline slips by a few days.'
+      },
+      {
+        tone: 'bad',
+        title: 'Payment Gateway Outage',
+        description: 'A third-party card processor experiences a 90-minute hiccup.',
+        option_a_label: 'Backup Terminal & Comp Treats (-Ƀ1,500, +5 Brand)',
+        option_a_cash: -1500,
+        option_a_brand: 5,
+        option_a_result: 'Guests love the quick workaround and goodwill.',
+        option_b_label: 'Pause Checkout Until Restored (-Ƀ1,200, -4 Brand)',
+        option_b_cash: -1200,
+        option_b_brand: -4,
+        option_b_result: 'Some impatient buyers move along.'
+      },
+      {
+        tone: 'bad',
+        title: 'Delivery Fleet Tire & Maintenance Wave',
+        description: 'Several vehicles need scheduled tires and brake service at once.',
+        option_a_label: 'Full Fleet Service Overhaul (-Ƀ2,400, +3 Brand)',
+        option_a_cash: -2400,
+        option_a_brand: 3,
+        option_a_result: 'Fleet is road-ready and dependable.',
+        option_b_label: 'Stagger Repairs Over Two Weeks (-Ƀ1,100, -2 Brand)',
+        option_b_cash: -1100,
+        option_b_brand: -2,
+        option_b_result: 'Costs spread out with minor schedule tweaks.'
+      },
+      {
+        tone: 'bad',
+        title: 'Bad Online Review Wave',
+        description: 'A handful of tough reviews highlight slow service during a busy rush.',
+        option_a_label: 'Staff Coaching & Voucher Make-Good (-Ƀ1,700, +5 Brand)',
+        option_a_cash: -1700,
+        option_a_brand: 5,
+        option_a_result: 'Fast response turns critics into return visitors.',
+        option_b_label: 'Post Brief Reply (-Ƀ300, -4 Brand)',
+        option_b_cash: -300,
+        option_b_brand: -4,
+        option_b_result: 'Reputation takes a small dent while habits adjust.'
+      }
+    ];
+
     let gameState = null;
     let selectedFurnitureId = FURNITURE_CATALOG[0].id;
     let selectedDistrictName = null;
     let simTimer = null;
     let trafficCars = [];
+    let scenarioCursor = 0;
 
     function renderPortraitSVG(person, size = 160) {
       const skin = person.skinTone || '#e0ac69';
@@ -1112,8 +1479,35 @@
         text,
         tone
       });
-      gameState.news = gameState.news.slice(0, 35);
+      gameState.news = gameState.news.slice(0, 40);
       renderNewsFeed();
+    }
+
+    function openModal(html) {
+      const box = document.getElementById('modal-box');
+      box.innerHTML = html;
+      document.getElementById('modal-backdrop').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('modal-backdrop').classList.remove('open');
+    }
+
+    function openTutorialModal() {
+      openModal(`
+        <span class="badge">EXECUTIVE FIELD GUIDE</span>
+        <h3 style="font-size:1.25rem; font-weight:800; margin:8px 0 10px;">How to Play Business Simulator 2026</h3>
+        <div style="display:flex; flex-direction:column; gap:10px; font-size:0.86rem; color:var(--text-secondary);">
+          <div><strong style="color:var(--text-primary);">1. Pricing &amp; Branches:</strong> Tune your product price on the Overview tab and open branches in high-demand districts on the World &amp; City Map tab.</div>
+          <div><strong style="color:var(--text-primary);">2. Interior Floorplan:</strong> Place and upgrade equipment in each city to raise satisfaction, capacity, and morale.</div>
+          <div><strong style="color:var(--text-primary);">3. Good &amp; Bad Scenarios:</strong> Expect 28+ varied market events—from grants and viral booms to supply hiccups—or trigger one anytime.</div>
+          <div><strong style="color:var(--text-primary);">4. AI Rivals, HQ &amp; Executive Desk:</strong> Scout fresh AI rivals, buy stock or execute M&amp;A buyouts, build HQ floors, research R&amp;D, and send custom orders via <code class="mono">/api/ai</code>.</div>
+        </div>
+        <div style="display:flex; justify-content:flex-end; margin-top:18px;">
+          <button type="button" class="btn btn-primary" id="close-tutorial-btn">Got It</button>
+        </div>
+      `);
+      document.getElementById('close-tutorial-btn').addEventListener('click', closeModal);
     }
 
     async function callAI(payload) {
@@ -1130,9 +1524,44 @@
       }
     }
 
+    function generateDynamicRivals(bizName, concept, seedOffset = 0) {
+      const prefixes = ['Nova', 'Helios', 'Kinetix', 'Stratos', 'Boreal', 'Veridian', 'Cobalt', 'Apex'];
+      const suffixes = ['Collective', 'Labs', 'Systems', 'Holdings', 'Works', 'Ventures', 'Guild', 'Dynamics'];
+      const styles = ['Price War', 'PR Smear', 'Expansion', 'Hyper-Growth'];
+      const usedTickers = new Set();
+
+      return Array.from({ length: 3 }, (_, i) => {
+        const p = prefixes[(i + seedOffset) % prefixes.length];
+        const s = suffixes[(i * 2 + seedOffset) % suffixes.length];
+        const name = `${p} ${s}`;
+        let ticker = `${p.slice(0, 2)}${s.slice(0, 2)}`.toUpperCase();
+        if (usedTickers.has(ticker)) ticker = `${ticker.slice(0, 3)}${i + 1}`;
+        usedTickers.add(ticker);
+
+        return {
+          id: `riv-${Date.now()}-${i}`,
+          name,
+          ticker,
+          style: styles[(i + seedOffset) % styles.length],
+          stockPrice: 82 + ((i * 27 + seedOffset * 13) % 75),
+          aggression: Number((0.5 + ((i + seedOffset) % 4) * 0.12).toFixed(2)),
+          share: 16 + ((i * 7 + seedOffset * 3) % 14),
+          ownedShares: 0,
+          acquired: false,
+          skinTone: SKIN_TONES[(i + seedOffset) % SKIN_TONES.length],
+          hairColor: HAIR_COLORS[(i + seedOffset) % HAIR_COLORS.length],
+          suitColor: SUIT_COLORS[(i + 1 + seedOffset) % SUIT_COLORS.length],
+          hairstyle: ['exec', 'slick', 'curly', 'buzz'][(i + seedOffset) % 4],
+          eyewear: ['none', 'glasses', 'shades'][(i + seedOffset) % 3],
+          focusNote: concept ? `Targets ${concept.slice(0, 42)}` : `Competes with ${bizName}`
+        };
+      });
+    }
+
     function localFallbackAI(payload) {
       if (payload.type === 'industry') {
         const name = payload.biz_name || 'Venture Corp';
+        const concept = payload.concept || 'Modern enterprise';
         const cleanTicker = name.replace(/[^a-zA-Z]/g, '').toUpperCase().slice(0, 4) || 'VNTQ';
         return {
           ticker: cleanTicker,
@@ -1141,11 +1570,7 @@
           base_price: 24,
           unit_cost: 8,
           branch_label: 'Flagship Hub',
-          rivals: [
-            { name: 'TitanGrid Corp', ticker: 'TTNG', style: 'Price War', stockPrice: 118, aggression: 0.7, share: 24, suitColor: '#7f1d1d', hairColor: '#1e293b', skinTone: '#c68642', hairstyle: 'slick', eyewear: 'shades' },
-            { name: 'Vanguard Pulse', ticker: 'VGPL', style: 'PR Smear', stockPrice: 94, aggression: 0.55, share: 19, suitColor: '#1e3a8a', hairColor: '#92400e', skinTone: '#e0ac69', hairstyle: 'exec', eyewear: 'glasses' },
-            { name: 'Apex Harbor Group', ticker: 'APXH', style: 'Expansion', stockPrice: 142, aggression: 0.8, share: 27, suitColor: '#312e81', hairColor: '#4a2c18', skinTone: '#8d5524', hairstyle: 'buzz', eyewear: 'none' }
-          ],
+          rivals: generateDynamicRivals(name, concept, Math.floor(Math.random() * 8)),
           custom_floors: [
             'Lobby & Concierge Atrium',
             'Operations & Analytics Deck',
@@ -1155,29 +1580,32 @@
             { id: 'vc1', name: 'SynthBrew Robotics', sector: 'Automation', valuation: 45000, equityPct: 12, invested: 0, exited: false },
             { id: 'vc2', name: 'OrbitalPay Clearing', sector: 'FinTech', valuation: 80000, equityPct: 10, invested: 0, exited: false }
           ],
-          opening_headline: `${name} (${cleanTicker}) enters the market with bold expansion plans.`
+          opening_headline: `${name} (${cleanTicker}) enters the market with fresh AI rivals and big ambitions.`
         };
       }
 
       if (payload.type === 'crisis') {
+        const pick = SCENARIO_POOL[scenarioCursor % SCENARIO_POOL.length];
+        scenarioCursor += 1;
         return {
-          title: 'Supply Bottleneck & Media Spotlight',
-          description: 'A regional transit delay hits shipments right as business press covers your latest move.',
-          option_a_label: 'Air-Freight Express Restock (-Ƀ2,200)',
-          option_a_cash: -2200,
-          option_a_brand: 6,
-          option_a_result: 'Customers experience zero downtime and praise your reliability.',
-          option_b_label: 'Transparent Update & Perks (-Ƀ900)',
-          option_b_cash: -900,
-          option_b_brand: 3,
-          option_b_result: 'Clear updates protect goodwill while conserving cash.'
+          title: pick.title,
+          description: pick.description,
+          option_a_label: pick.option_a_label,
+          option_a_cash: pick.option_a_cash,
+          option_a_brand: pick.option_a_brand,
+          option_a_result: pick.option_a_result,
+          option_b_label: pick.option_b_label,
+          option_b_cash: pick.option_b_cash,
+          option_b_brand: pick.option_b_brand,
+          option_b_result: pick.option_b_result,
+          _tone: pick.tone
         };
       }
 
       const cmd = payload.order || 'Executive move';
-      const deltaCash = Math.round((Math.random() * 7000) - 2200);
-      const deltaBrand = Math.round((Math.random() * 10) - 3);
-      const mult = Number((0.96 + Math.random() * 0.14).toFixed(2));
+      const deltaCash = Math.round((Math.random() * 7500) - 2200);
+      const deltaBrand = Math.round((Math.random() * 11) - 3);
+      const mult = Number((0.96 + Math.random() * 0.15).toFixed(2));
       return {
         buckeroos_change: deltaCash,
         brand_change: deltaBrand,
@@ -1262,6 +1690,8 @@
       document.getElementById('company-name').addEventListener('input', refreshPreview);
       refreshPreview();
 
+      document.getElementById('setup-tutorial-btn').addEventListener('click', openTutorialModal);
+
       document.getElementById('start-empire-btn').addEventListener('click', async () => {
         const btn = document.getElementById('start-empire-btn');
         btn.disabled = true;
@@ -1316,6 +1746,10 @@
               { id: 'vc-1', name: 'PulseGrid Robotics', sector: 'Robotics', valuation: 50000, equityPct: 12, invested: 0, exited: false }
             ];
 
+        const rawRivals = Array.isArray(aiData.rivals) && aiData.rivals.length > 0
+          ? aiData.rivals
+          : generateDynamicRivals(cName, concept, 1);
+
         gameState = {
           mode: selectedMode,
           day: 1,
@@ -1335,8 +1769,8 @@
           founder: { ...founder, name: fName },
           branchesByCity,
           floorplans,
-          rivals: (aiData.rivals || []).map((r, i) => ({
-            id: `riv-${i}`,
+          rivals: rawRivals.map((r, i) => ({
+            id: `riv-${i}-${Date.now()}`,
             name: r.name || `Rival ${i + 1}`,
             ticker: r.ticker || `RV${i + 1}`,
             style: r.style || 'Aggressive',
@@ -1516,7 +1950,7 @@
         showToast('Career Goal Reached: Ƀ1,000,000 Valuation!', 'good');
       }
 
-      if (gameState.day % 6 === 0 && !gameState.paused) {
+      if (gameState.day % 5 === 0 && !gameState.paused) {
         triggerCrisisModal();
       }
 
@@ -2152,16 +2586,6 @@
       });
     }
 
-    function openModal(html) {
-      const box = document.getElementById('modal-box');
-      box.innerHTML = html;
-      document.getElementById('modal-backdrop').classList.add('open');
-    }
-
-    function closeModal() {
-      document.getElementById('modal-backdrop').classList.remove('open');
-    }
-
     async function triggerCrisisModal() {
       const data = await callAI({
         type: 'crisis',
@@ -2173,9 +2597,13 @@
         }
       });
 
+      const tone = data._tone || ((Number(data.option_a_cash) || 0) > 0 ? 'good' : 'warn');
+      const badgeClass = tone === 'good' ? 'badge-emerald' : (tone === 'bad' ? 'badge-rose' : 'badge-amber');
+      const badgeLabel = tone === 'good' ? '🌟 MARKET OPPORTUNITY' : (tone === 'bad' ? '⚠️ MARKET CHALLENGE' : '⚡ SCENARIO EVENT');
+
       openModal(`
-        <span class="badge badge-amber">⚡ MARKET CRISIS</span>
-        <h3 style="font-size:1.2rem; font-weight:800; margin:8px 0 6px;">${data.title || 'Unexpected Disruption'}</h3>
+        <span class="badge ${badgeClass}">${badgeLabel}</span>
+        <h3 style="font-size:1.2rem; font-weight:800; margin:8px 0 6px;">${data.title || 'Market Scenario'}</h3>
         <p style="font-size:0.9rem; color:var(--text-secondary); margin-bottom:18px;">${data.description || ''}</p>
         <div style="display:flex; flex-direction:column; gap:10px;">
           <button type="button" class="btn btn-primary" id="crisis-opt-a">${data.option_a_label || 'Option A'}</button>
@@ -2186,7 +2614,7 @@
       document.getElementById('crisis-opt-a').addEventListener('click', () => {
         gameState.cash += Number(data.option_a_cash) || 0;
         gameState.brand = Math.max(0, Math.min(100, gameState.brand + (Number(data.option_a_brand) || 0)));
-        pushNews(`${data.title}: ${data.option_a_result || 'Resolved.'}`, 'warn');
+        pushNews(`${data.title}: ${data.option_a_result || 'Resolved.'}`, tone);
         closeModal();
         renderAll();
       });
@@ -2204,6 +2632,8 @@
       document.getElementById('modal-backdrop').addEventListener('click', e => {
         if (e.target.id === 'modal-backdrop') closeModal();
       });
+
+      document.getElementById('hud-tutorial-btn').addEventListener('click', openTutorialModal);
 
       document.querySelectorAll('#nav-tabs .tab-btn').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -2268,6 +2698,41 @@
         gameState.cash -= 1500;
         gameState.brand = Math.min(100, gameState.brand + 7);
         pushNews(`PR campaign boosted ${gameState.companyName} brand to ${gameState.brand}!`, 'good');
+        renderAll();
+      });
+
+      document.getElementById('regen-rivals-btn').addEventListener('click', async () => {
+        const scoutCost = 1200;
+        if (gameState.cash < scoutCost) {
+          showToast(`Need ${fmtB(scoutCost)} to scout new AI rivals.`, 'bad');
+          return;
+        }
+        gameState.cash -= scoutCost;
+        const aiData = await callAI({
+          type: 'industry',
+          biz_name: gameState.companyName,
+          concept: gameState.concept
+        });
+        const fresh = Array.isArray(aiData.rivals) && aiData.rivals.length > 0
+          ? aiData.rivals
+          : generateDynamicRivals(gameState.companyName, gameState.concept, gameState.day);
+        gameState.rivals = fresh.map((r, i) => ({
+          id: `riv-scout-${Date.now()}-${i}`,
+          name: r.name || `Rival ${i + 1}`,
+          ticker: r.ticker || `RV${i + 1}`,
+          style: r.style || 'Aggressive',
+          stockPrice: Number(r.stockPrice) || 105,
+          aggression: Number(r.aggression) || 0.65,
+          share: Number(r.share) || 20,
+          ownedShares: 0,
+          acquired: false,
+          skinTone: r.skinTone || SKIN_TONES[(i + gameState.day) % SKIN_TONES.length],
+          hairColor: r.hairColor || HAIR_COLORS[(i + gameState.day) % HAIR_COLORS.length],
+          suitColor: r.suitColor || SUIT_COLORS[(i + gameState.day) % SUIT_COLORS.length],
+          hairstyle: r.hairstyle || 'exec',
+          eyewear: r.eyewear || 'none'
+        }));
+        pushNews(`Scouted fresh AI rival lineup for ${gameState.companyName} (-${fmtB(scoutCost)}).`, 'info');
         renderAll();
       });
 
