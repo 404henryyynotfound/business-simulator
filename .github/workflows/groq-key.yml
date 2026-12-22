@@ -1,9 +1,22 @@
-steps:
-  - uses: actions/checkout@v4
+name: Build with Groq Key
 
-  - name: Create .env from GitHub Secret
-    env:
-      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
-    run: |
-      echo "GROQ_API_KEY=$GROQ_API_KEY" >> .env
-      echo "GAME_ENV=development" >> .env
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Create .env from GitHub Secret
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+        run: |
+          echo "GROQ_API_KEY=$GROQ_API_KEY" >> .env
+          echo "GAME_ENV=development" >> .env
+
+      # Add your build or test commands below this line
