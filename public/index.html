@@ -1,714 +1,2380 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Business Simulator 2026</title>
-<link href="https://googleapis.com" rel="stylesheet">
-<style>
-  :root {
-    --bg: #0e131f; --panel: #182032; --border: #475569;
-    --gold: #facc15; --green: #4ade80; --red: #f87171; --blue: #2563eb;
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0; background: var(--bg); color: #f1f5f9;
-    font-family: 'VT323', monospace; font-size: 21px; padding: 14px;
-  }
-  h1, h2, h3, .px { font-family: 'Press Start 2P', monospace; color: var(--gold); text-shadow: 3px 3px 0 #000; line-height: 1.5; }
-  h1 { font-size: 21px; text-align: center; margin-bottom: 14px; }
-  h2 { font-size: 14px; margin-top: 0; }
-  h3 { font-size: 11px; margin-top: 0; }
-  .card {
-    background: var(--panel); border: 3px solid var(--border);
-    padding: 14px; margin-bottom: 14px; box-shadow: 5px 5px 0 #000;
-  }
-  .grid-2 { display: grid; grid-template-columns: 1fr 1.45fr; gap: 16px; }
-  .grid-map { display: grid; grid-template-columns: 1.85fr 1fr; gap: 16px; }
-  .grid-5 { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; }
-  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
-  input, select, textarea {
-    width: 100%; background: #090d16; color: #fff; border: 2px solid var(--border);
-    padding: 8px; font-family: 'VT323', monospace; font-size: 21px; margin: 5px 0 11px;
-  }
-  button {
-    font-family: 'Press Start 2P', monospace; font-size: 10px; background: var(--blue);
-    color: #fff; border: 3px solid #93c5fd; padding: 9px 12px; cursor: pointer;
-    box-shadow: 4px 4px 0 #000; margin: 4px 2px;
-  }
-  button:hover:not(:disabled) { transform: translate(2px, 2px); box-shadow: 2px 2px 0 #000; }
-  button:disabled { opacity: 0.6; cursor: wait; }
-  button.gold { background: var(--gold); color: #111; border-color: #fef08a; }
-  button.green { background: var(--green); color: #111; border-color: #bbf7d0; }
-  button.red { background: var(--red); color: #111; border-color: #fecaca; }
-  .ticker {
-    background: #070a10; border: 3px solid var(--gold); padding: 10px 14px;
-    font-family: 'Press Start 2P', monospace; font-size: 11px; color: var(--gold);
-    margin-bottom: 14px; line-height: 1.6;
-  }
-  .dilemma-banner {
-    background: #451a03; border: 3px solid #f59e0b; padding: 14px;
-    margin-bottom: 14px; box-shadow: 5px 5px 0 #000;
-  }
-  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
-  .tab-btn { background: var(--panel); border-color: var(--border); }
-  .tab-btn.active { background: var(--gold); color: #111; border-color: #fff; }
-  .metric-val { font-family: 'Press Start 2P', monospace; font-size: 14px; color: var(--green); margin-top: 6px; }
-  .hidden { display: none; }
-  @media (max-width: 850px) { .grid-2, .grid-map { grid-template-columns: 1fr; } }
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Business Simulator 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-base: #070b14;
+      --bg-elevated: #0e1626;
+      --bg-card: rgba(17, 27, 46, 0.74);
+      --border-subtle: rgba(148, 163, 184, 0.14);
+      --border-glow: rgba(56, 189, 248, 0.38);
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent-blue: #38bdf8;
+      --accent-indigo: #818cf8;
+      --accent-emerald: #10b981;
+      --accent-amber: #f59e0b;
+      --accent-rose: #f43f5e;
+      --accent-purple: #a855f7;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(56, 189, 248, 0.13), transparent 42%),
+        radial-gradient(circle at 88% 18%, rgba(129, 140, 248, 0.13), transparent 45%),
+        radial-gradient(circle at 50% 90%, rgba(16, 185, 129, 0.06), transparent 50%),
+        var(--bg-base);
+      color: var(--text-primary);
+      min-height: 100vh;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .glass {
+      background: var(--bg-card);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.38);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 15px;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(30, 41, 59, 0.85);
+      color: var(--text-primary);
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease, filter 0.15s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: rgba(51, 65, 85, 0.95);
+      border-color: var(--accent-blue);
+      transform: translateY(-1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #0284c7, #4f46e5);
+      border-color: rgba(129, 140, 248, 0.55);
+      color: #fff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      filter: brightness(1.12);
+      border-color: #38bdf8;
+    }
+
+    .btn-success {
+      background: linear-gradient(135deg, #059669, #10b981);
+      border-color: rgba(16, 185, 129, 0.55);
+      color: #fff;
+    }
+
+    .btn-danger {
+      background: linear-gradient(135deg, #be123c, #e11d48);
+      border-color: rgba(244, 63, 94, 0.55);
+      color: #fff;
+    }
+
+    .btn-amber {
+      background: linear-gradient(135deg, #d97706, #f59e0b);
+      border-color: rgba(245, 158, 11, 0.55);
+      color: #090d16;
+    }
+
+    .btn-sm {
+      padding: 6px 11px;
+      font-size: 0.78rem;
+      border-radius: 8px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(9, 15, 28, 0.88);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.16s ease;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent-blue);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent-blue);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+    }
+
+    .badge-emerald {
+      background: rgba(16, 185, 129, 0.15);
+      color: #34d399;
+      border-color: rgba(16, 185, 129, 0.32);
+    }
+
+    .badge-amber {
+      background: rgba(245, 158, 11, 0.15);
+      color: #fbbf24;
+      border-color: rgba(245, 158, 11, 0.32);
+    }
+
+    .badge-rose {
+      background: rgba(244, 63, 94, 0.15);
+      color: #fb7185;
+      border-color: rgba(244, 63, 94, 0.32);
+    }
+
+    /* Setup Screen */
+    #setup-screen {
+      max-width: 1140px;
+      margin: 28px auto;
+      padding: 0 20px 52px;
+    }
+
+    .setup-grid {
+      display: grid;
+      grid-template-columns: 365px 1fr;
+      gap: 24px;
+      margin-top: 22px;
+    }
+
+    @media (max-width: 900px) {
+      .setup-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .mode-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 640px) {
+      .mode-cards {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .mode-card {
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(15, 23, 42, 0.68);
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .mode-card.active {
+      border-color: var(--accent-blue);
+      background: rgba(56, 189, 248, 0.13);
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.35);
+    }
+
+    .swatch-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+
+    .swatch {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    .swatch.active {
+      border-color: #fff;
+      transform: scale(1.12);
+    }
+
+    /* Game Shell */
+    #game-shell {
+      display: none;
+      min-height: 100vh;
+      flex-direction: column;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 20px;
+      background: rgba(7, 11, 20, 0.9);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .kpi-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .kpi-pill {
+      padding: 6px 12px;
+      border-radius: 10px;
+      background: rgba(17, 27, 46, 0.88);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .kpi-label {
+      font-size: 0.66rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    .kpi-val {
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      padding: 10px 20px 0;
+      border-bottom: 1px solid var(--border-subtle);
+      background: rgba(10, 16, 29, 0.65);
+    }
+
+    .tab-btn {
+      padding: 10px 16px;
+      border: none;
+      border-bottom: 2px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-weight: 600;
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--text-primary);
+    }
+
+    .tab-btn.active {
+      color: var(--accent-blue);
+      border-bottom-color: var(--accent-blue);
+    }
+
+    .main-content {
+      max-width: 1440px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 20px;
+      flex: 1;
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadeIn 0.18s ease;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    @media (max-width: 1060px) {
+      .grid-3 { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+
+    .card-pad {
+      padding: 18px;
+    }
+
+    .section-title {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Floorplan Grid */
+    .floorplan-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+      background: rgba(8, 13, 24, 0.92);
+      padding: 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    @media (max-width: 640px) {
+      .floorplan-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .floor-tile {
+      aspect-ratio: 1 / 1;
+      border-radius: 10px;
+      border: 1px dashed rgba(148, 163, 184, 0.25);
+      background: rgba(15, 23, 42, 0.65);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .floor-tile:hover {
+      border-color: var(--accent-blue);
+      background: rgba(30, 41, 59, 0.88);
+    }
+
+    .floor-tile.placed {
+      border-style: solid;
+      border-color: rgba(56, 189, 248, 0.48);
+      background: linear-gradient(160deg, rgba(30, 58, 95, 0.7), rgba(15, 23, 42, 0.92));
+    }
+
+    /* Skyscraper Stack */
+    .tower-stack {
+      display: flex;
+      flex-direction: column-reverse;
+      gap: 8px;
+    }
+
+    .tower-floor {
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(129, 140, 248, 0.35);
+      background: linear-gradient(90deg, rgba(30, 41, 59, 0.92), rgba(49, 46, 129, 0.35));
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* Canvas */
+    #city-canvas {
+      width: 100%;
+      height: 430px;
+      border-radius: 14px;
+      border: 1px solid var(--border-subtle);
+      background: #09111e;
+      display: block;
+      cursor: pointer;
+    }
+
+    /* Feed & Toast */
+    .news-feed {
+      max-height: 290px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-right: 4px;
+    }
+
+    .news-item {
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(15, 23, 42, 0.75);
+      border-left: 3px solid var(--accent-blue);
+      font-size: 0.84rem;
+    }
+
+    .news-item.good { border-left-color: var(--accent-emerald); }
+    .news-item.bad { border-left-color: var(--accent-rose); }
+    .news-item.warn { border-left-color: var(--accent-amber); }
+
+    #toast-container {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 120;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 360px;
+    }
+
+    .toast {
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.96);
+      border: 1px solid var(--accent-blue);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+      font-size: 0.85rem;
+      animation: fadeIn 0.18s ease;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 7, 18, 0.78);
+      backdrop-filter: blur(6px);
+      z-index: 80;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 540px;
+      padding: 24px;
+      border-radius: 18px;
+      background: #0e1729;
+      border: 1px solid var(--border-glow);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    th {
+      color: var(--text-muted);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+  </style>
 </head>
 <body>
 
-<h1>🏢 BUSINESS SIMULATOR 2026</h1>
-
-<!-- SETUP SCREEN -->
-<div id="setup-screen" class="grid-2" style="max-width:1120px; margin:16px auto;">
-  <div class="card">
-    <h2>1. FOUNDER AVATAR</h2>
-    <label>Founder Name</label>
-    <input id="f-name" value="Alex Mercer" />
-    <label>Skin Tone</label>
-    <select id="f-skin" onchange="drawAvatar()">
-      <option value="#f1c27d">Warm Tan</option>
-      <option value="#ffdbac">Light</option>
-      <option value="#c68642">Olive / Bronze</option>
-      <option value="#8d5524">Brown</option>
-      <option value="#4b2c20">Deep</option>
-    </select>
-    <label>Hairstyle</label>
-    <select id="f-hair-style" onchange="drawAvatar()">
-      <option value="part">Executive Part</option>
-      <option value="spiky">Spiky Tech</option>
-      <option value="long">Long Flow</option>
-      <option value="buzz">Buzz Cut</option>
-    </select>
-    <label>Hair Color</label>
-    <select id="f-hair" onchange="drawAvatar()">
-      <option value="#1f2937">Jet Black</option>
-      <option value="#78350f">Chestnut</option>
-      <option value="#d97706">Gold Blonde</option>
-      <option value="#dc2626">Crimson</option>
-      <option value="#e5e7eb">Platinum</option>
-    </select>
-    <label>Power Suit</label>
-    <select id="f-suit" onchange="drawAvatar()">
-      <option value="#1e3a8a">Wall St. Navy</option>
-      <option value="#111827">Midnight Charcoal</option>
-      <option value="#065f46">Emerald Tycoon</option>
-      <option value="#7f1d1d">Burgundy Exec</option>
-      <option value="#581c87">Royal Violet</option>
-    </select>
-    <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
-      <input type="checkbox" id="f-glasses" checked onchange="drawAvatar()" style="width:auto; margin:0;" /> Executive Glasses
-    </label>
-    <div id="avatar-preview" style="margin-top:12px;"></div>
-  </div>
-
-  <div class="card">
-    <h2>2. BUILD ANY BUSINESS</h2>
-    <label>Company Name</label>
-    <input id="b-name" value="Neon Byte Roasters" />
-    <label>Describe your business (Type ANYTHING — AI generates products, rivals, HQ floors & VC startups!)</label>
-    <textarea id="b-concept" rows="3">Cyberpunk espresso & hacker lounge serving nootropic cold brews</textarea>
-    <label>Select Mode</label>
-    <select id="b-mode">
-      <option value="Career">Career (Start Ƀ5,000 → Reach Ƀ1,000,000 Valuation)</option>
-      <option value="Sandbox">Sandbox (Start Ƀ10,000,000)</option>
-      <option value="Endless">Endless (Start Ƀ5,000 → Infinite Scale)</option>
-    </select>
-    <button class="green" style="width:100%; padding:14px; font-size:12px;" onclick="startGame()" id="launch-btn">🚀 GENERATE WORLD & LAUNCH</button>
-  </div>
-</div>
-
-<!-- MAIN INTERACTIVE EXECUTIVE HUB -->
-<div id="game-screen" class="hidden" style="max-width:1280px; margin:0 auto;">
-  <div class="card" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
-    <div style="display:flex; align-items:center; gap:14px;">
-      <div id="hud-avatar"></div>
+  <!-- ==================== FOUNDER & COMPANY SETUP ==================== -->
+  <section id="setup-screen">
+    <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:14px;">
       <div>
-        <h2 id="hud-title" style="margin-bottom:6px;"></h2>
-        <div id="hud-sub" style="color:#94a3b8;"></div>
+        <span class="badge">EXECUTIVE SIMULATION • 2026 EDITION</span>
+        <h1 style="font-size:2rem; font-weight:800; margin-top:6px; letter-spacing:-0.02em;">
+          Business Simulator <span style="color:var(--accent-blue);">2026</span>
+        </h1>
+        <p style="color:var(--text-secondary); font-size:0.95rem; max-width:720px;">
+          Build an empire from scratch or command millions—fly your private jet across cities, design interiors, outsmart AI rivals, and issue wild executive orders.
+        </p>
+      </div>
+      <div style="display:flex; gap:10px;">
+        <button type="button" class="btn" id="setup-load-btn">Load Saved Game</button>
+        <button type="button" class="btn btn-primary" id="start-empire-btn">Launch Empire →</button>
       </div>
     </div>
-    <div>
-      <button class="gold" onclick="nextWeek()" id="next-wk-btn">⏭️ NEXT WEEK</button>
-      <button class="red" onclick="location.reload()">🔄 NEW COMPANY</button>
-    </div>
-  </div>
 
-  <div class="ticker" id="news-ticker">📰 LOADING MARKET DATA...</div>
-  <div id="dilemma-box" class="dilemma-banner hidden"></div>
+    <div class="setup-grid">
+      <!-- Live Portrait Card -->
+      <div class="glass card-pad" style="display:flex; flex-direction:column; align-items:center; gap:14px;">
+        <div style="font-weight:700; color:var(--text-secondary); font-size:0.8rem; text-transform:uppercase; letter-spacing:0.06em;">
+          Live Founder Portrait
+        </div>
+        <div id="setup-portrait-wrap" style="width:168px; height:168px; border-radius:24px; overflow:hidden; border:2px solid rgba(56,189,248,0.45); background:#09111f;"></div>
+        <div style="text-align:center;">
+          <div id="preview-founder-name" style="font-weight:700; font-size:1.1rem;">Alex Mercer</div>
+          <div id="preview-company-tagline" class="mono" style="color:var(--accent-blue); font-size:0.82rem;">AETHER DYNAMICS • Ƀ5,000</div>
+        </div>
 
-  <div class="grid-5">
-    <div class="card"><div>BUCKEROOS</div><div class="metric-val" id="m-cash">Ƀ5,000</div><div id="m-net" style="color:#94a3b8;">Ƀ0/wk</div></div>
-    <div class="card"><div>VALUATION</div><div class="metric-val" id="m-val">Ƀ5,000</div><div id="m-share" style="color:#94a3b8;">Ƀ0.05/sh</div></div>
-    <div class="card"><div>WEEK / QTR</div><div class="metric-val" id="m-week">W1 (Q1)</div><div id="m-owner" style="color:#94a3b8;">100% Owned</div></div>
-    <div class="card"><div>BRAND POWER</div><div class="metric-val" id="m-brand">18.0%</div><div id="m-board" style="color:#94a3b8;">Board: 100%</div></div>
-    <div class="card"><div>LOCATIONS</div><div class="metric-val" id="m-locs">0</div><div id="m-prod" style="color:#94a3b8;"></div></div>
-  </div>
+        <div style="width:100%; display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+          <div>
+            <label for="founder-hairstyle" style="font-size:0.76rem; color:var(--text-secondary); display:block; margin-bottom:4px;">Hairstyle</label>
+            <select id="founder-hairstyle">
+              <option value="exec">Executive Side-Part</option>
+              <option value="slick">Slick Back</option>
+              <option value="curly">Modern Curl</option>
+              <option value="buzz">Clean Crop</option>
+            </select>
+          </div>
+          <div>
+            <label for="founder-eyewear" style="font-size:0.76rem; color:var(--text-secondary); display:block; margin-bottom:4px;">Eyewear</label>
+            <select id="founder-eyewear">
+              <option value="none">None</option>
+              <option value="glasses">Rimless Glasses</option>
+              <option value="shades">Executive Shades</option>
+            </select>
+          </div>
+        </div>
 
-  <div class="tabs">
-    <button class="tab-btn active" onclick="showTab('map', this)">🗺️ INTERACTIVE CITY MAP</button>
-    <button class="tab-btn" onclick="showTab('ops', this)">🏪 STORE OPERATIONS</button>
-    <button class="tab-btn" onclick="showTab('hq', this)">🏢 HQ, R&D & C-SUITE</button>
-    <button class="tab-btn" onclick="showTab('fin', this)">📈 WALL ST, VC & M&A</button>
-    <button class="tab-btn" onclick="showTab('ai', this)">🧠 AI EXECUTIVE DESK</button>
-  </div>
+        <div style="width:100%;">
+          <div style="font-size:0.76rem; color:var(--text-secondary);">Skin Tone</div>
+          <div class="swatch-row" id="skin-swatches"></div>
+        </div>
 
-  <!-- TAB 1: CLICKABLE PIXEL CANVAS MAP -->
-  <div id="tab-map" class="card">
-    <div class="grid-map">
-      <div>
-        <div style="border:4px solid #475569; background:#0b1120; padding:8px; box-shadow:5px 5px 0 #000;">
-          <canvas id="cityCanvas" width="820" height="340" style="width:100%; height:auto; image-rendering:pixelated; cursor:pointer; display:block;"></canvas>
-          <div style="font-family:monospace; color:#94a3b8; font-size:13px; margin-top:6px;">
-            🖱️ Click directly on any District Zone on the map to inspect foot traffic, rivals, and lease property!
+        <div style="width:100%;">
+          <div style="font-size:0.76rem; color:var(--text-secondary);">Hair Color</div>
+          <div class="swatch-row" id="hair-swatches"></div>
+        </div>
+
+        <div style="width:100%;">
+          <div style="font-size:0.76rem; color:var(--text-secondary);">Tailored Suit</div>
+          <div class="swatch-row" id="suit-swatches"></div>
+        </div>
+      </div>
+
+      <!-- Company & Mode Configuration -->
+      <div style="display:flex; flex-direction:column; gap:18px;">
+        <div class="glass card-pad">
+          <div class="section-title">1. Founder &amp; Business Identity</div>
+          <div class="grid-2" style="gap:14px;">
+            <div>
+              <label for="founder-name" style="font-size:0.8rem; color:var(--text-secondary); display:block; margin-bottom:5px;">Founder Name</label>
+              <input type="text" id="founder-name" value="Alex Mercer" maxlength="32" />
+            </div>
+            <div>
+              <label for="company-name" style="font-size:0.8rem; color:var(--text-secondary); display:block; margin-bottom:5px;">Company Name</label>
+              <input type="text" id="company-name" value="Aether Dynamics" maxlength="40" />
+            </div>
+          </div>
+          <div style="margin-top:14px;">
+            <label for="business-concept" style="font-size:0.8rem; color:var(--text-secondary); display:block; margin-bottom:5px;">
+              Business Concept (Any business idea works)
+            </label>
+            <textarea id="business-concept" rows="3" placeholder="Describe what your company builds, sells, or experiences...">Artisanal cyber-cafes and micro-roasteries serving precision espresso, VR lounges, and late-night coder fuel.</textarea>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:10px;">
+            <span style="font-size:0.75rem; color:var(--text-muted); align-self:center;">Presets:</span>
+            <button type="button" class="btn btn-sm preset-concept" data-name="PixelForge Studios" data-concept="Indie-to-AAA game studio crafting narrative RPGs, co-op engines, and player-modded worlds.">Game Studio</button>
+            <button type="button" class="btn btn-sm preset-concept" data-name="KinetiCampus Labs" data-concept="High-energy campus hubs combining robotics workshops, study pods, and smart nutrition bars.">Campus Hub</button>
+            <button type="button" class="btn btn-sm preset-concept" data-name="Solaris Freight" data-concept="Autonomous electric cargo drones and urban micro-warehouses with instant delivery.">Drone Logistics</button>
+          </div>
+        </div>
+
+        <div class="glass card-pad">
+          <div class="section-title">2. Select Game Mode</div>
+          <div class="mode-cards" id="mode-cards">
+            <div class="mode-card active" data-mode="career">
+              <div style="font-weight:700; color:var(--accent-blue);">Career</div>
+              <div class="mono" style="font-size:0.82rem; margin:4px 0;">Start: Ƀ5,000</div>
+              <div style="font-size:0.78rem; color:var(--text-secondary);">Reach Ƀ1,000,000 valuation to complete your career run.</div>
+            </div>
+            <div class="mode-card" data-mode="sandbox">
+              <div style="font-weight:700; color:var(--accent-emerald);">Sandbox</div>
+              <div class="mono" style="font-size:0.82rem; margin:4px 0;">Start: Ƀ10,000,000</div>
+              <div style="font-size:0.78rem; color:var(--text-secondary);">Start rich to test cities, M&amp;A buyouts, and bold orders.</div>
+            </div>
+            <div class="mode-card" data-mode="endless">
+              <div style="font-weight:700; color:var(--accent-purple);">Endless</div>
+              <div class="mono" style="font-size:0.82rem; margin:4px 0;">Start: Ƀ5,000</div>
+              <div style="font-size:0.78rem; color:var(--text-secondary);">Underdog start with infinite scaling and market waves.</div>
+            </div>
           </div>
         </div>
       </div>
-      <div id="district-inspector"></div>
     </div>
+  </section>
+
+  <!-- ==================== MAIN GAME SHELL ==================== -->
+  <div id="game-shell">
+    <header class="topbar">
+      <div style="display:flex; align-items:center; gap:12px;">
+        <div id="hud-portrait" style="width:42px; height:42px; border-radius:12px; overflow:hidden; border:1px solid var(--border-glow);"></div>
+        <div>
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <span id="hud-company" style="font-weight:800; font-size:1rem;"></span>
+            <span id="hud-ticker" class="badge mono"></span>
+            <span id="hud-city-badge" class="badge badge-emerald"></span>
+          </div>
+          <div id="hud-founder-line" style="font-size:0.76rem; color:var(--text-secondary);"></div>
+        </div>
+      </div>
+
+      <div class="kpi-strip">
+        <div class="kpi-pill">
+          <div class="kpi-label">Cash</div>
+          <div id="kpi-cash" class="kpi-val mono" style="color:var(--accent-emerald);">Ƀ0</div>
+        </div>
+        <div class="kpi-pill">
+          <div class="kpi-label">Valuation</div>
+          <div id="kpi-valuation" class="kpi-val mono" style="color:var(--accent-blue);">Ƀ0</div>
+        </div>
+        <div class="kpi-pill">
+          <div class="kpi-label">Daily Net</div>
+          <div id="kpi-net" class="kpi-val mono">Ƀ0</div>
+        </div>
+        <div class="kpi-pill">
+          <div class="kpi-label">Brand</div>
+          <div id="kpi-brand" class="kpi-val mono" style="color:var(--accent-amber);">50/100</div>
+        </div>
+        <div class="kpi-pill">
+          <div class="kpi-label">Day / Speed</div>
+          <div class="kpi-val mono">
+            <span id="kpi-day">Day 1</span>
+            <button type="button" class="btn btn-sm" id="toggle-pause-btn" style="margin-left:6px; padding:2px 7px;" title="Pause/Resume">⏸</button>
+            <button type="button" class="btn btn-sm" id="step-day-btn" style="padding:2px 7px;" title="Advance 1 Day">+1d</button>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex; gap:8px;">
+        <button type="button" class="btn btn-sm" id="save-game-btn">Save</button>
+        <button type="button" class="btn btn-sm" id="load-game-btn">Load</button>
+        <button type="button" class="btn btn-sm" id="new-game-btn">New</button>
+      </div>
+    </header>
+
+    <nav class="nav-tabs" id="nav-tabs">
+      <button type="button" class="tab-btn active" data-tab="overview">Executive Overview</button>
+      <button type="button" class="tab-btn" data-tab="world">World &amp; City Map</button>
+      <button type="button" class="tab-btn" data-tab="interior">Interior Floorplan</button>
+      <button type="button" class="tab-btn" data-tab="people">Rivals &amp; Crew</button>
+      <button type="button" class="tab-btn" data-tab="hq">HQ, R&amp;D &amp; Wall St</button>
+      <button type="button" class="tab-btn" data-tab="exec-desk">AI Executive Desk</button>
+    </nav>
+
+    <main class="main-content">
+      <!-- TAB 1: OVERVIEW -->
+      <section class="tab-panel active" id="tab-overview">
+        <div class="grid-3" style="margin-bottom:18px;">
+          <div class="glass card-pad">
+            <div class="section-title">
+              <span>Valuation Sparkline</span>
+              <span id="spark-delta" class="badge badge-emerald mono">+0.0%</span>
+            </div>
+            <svg id="valuation-sparkline" viewBox="0 0 320 90" style="width:100%; height:90px; overflow:visible;"></svg>
+          </div>
+
+          <div class="glass card-pad">
+            <div class="section-title">Product &amp; Pricing</div>
+            <div style="font-size:0.86rem; color:var(--text-secondary);">
+              Primary: <strong id="ov-primary-prod" style="color:var(--text-primary);"></strong><br />
+              Secondary: <strong id="ov-secondary-prod" style="color:var(--text-primary);"></strong>
+            </div>
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-top:12px; gap:8px; flex-wrap:wrap;">
+              <span class="mono" style="font-size:0.84rem;">Price: <strong id="ov-price">Ƀ0</strong> | Cost: <span id="ov-cost">Ƀ0</span></span>
+              <div style="display:flex; gap:6px;">
+                <button type="button" class="btn btn-sm" id="price-down-btn">-Ƀ2</button>
+                <button type="button" class="btn btn-sm" id="price-up-btn">+Ƀ2</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass card-pad">
+            <div class="section-title">Quick Actions</div>
+            <div style="display:flex; flex-wrap:wrap; gap:8px;">
+              <button type="button" class="btn btn-sm btn-primary" id="open-branch-btn">+ Open Branch Here</button>
+              <button type="button" class="btn btn-sm btn-amber" id="trigger-crisis-btn">⚡ AI Crisis Event</button>
+              <button type="button" class="btn btn-sm" id="marketing-push-btn">📣 PR Campaign (Ƀ1,500)</button>
+            </div>
+            <div id="mode-goal-banner" class="mono" style="font-size:0.76rem; color:var(--text-secondary); margin-top:10px;"></div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="glass card-pad">
+            <div class="section-title">Global City Portfolio</div>
+            <div style="overflow-x:auto;">
+              <table>
+                <thead>
+                  <tr>
+                    <th>City</th>
+                    <th>Branches</th>
+                    <th>Rent/d</th>
+                    <th>Share</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="overview-cities-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="glass card-pad">
+            <div class="section-title">Live Wire &amp; Headlines</div>
+            <div class="news-feed" id="news-feed"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: WORLD & CITY MAP -->
+      <section class="tab-panel" id="tab-world">
+        <div class="grid-2" style="align-items:start;">
+          <div class="glass card-pad">
+            <div class="section-title">
+              <span>Interactive City Map — <span id="map-city-title" style="color:var(--accent-blue);"></span></span>
+              <span id="map-district-readout" class="badge">Click a district</span>
+            </div>
+            <canvas id="city-canvas" width="760" height="430"></canvas>
+            <div style="display:flex; flex-wrap:wrap; gap:14px; margin-top:10px; font-size:0.78rem; color:var(--text-secondary);">
+              <span><strong style="color:#38bdf8;">■</strong> Your Branches</span>
+              <span><strong style="color:#f43f5e;">■</strong> Rival Turf</span>
+              <span><strong style="color:#fbbf24;">●</strong> Live Traffic</span>
+            </div>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:18px;">
+            <div class="glass card-pad">
+              <div class="section-title">Private Jet Flight Deck</div>
+              <p style="font-size:0.84rem; color:var(--text-secondary); margin-bottom:12px;">
+                Fly between cities to inspect districts, expand branches, and compete for market share.
+              </p>
+              <div id="city-flight-cards" style="display:flex; flex-direction:column; gap:10px;"></div>
+            </div>
+
+            <div class="glass card-pad">
+              <div class="section-title">Active Branches in Current City</div>
+              <div id="current-city-branches" style="font-size:0.85rem;"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: INTERIOR FLOORPLAN -->
+      <section class="tab-panel" id="tab-interior">
+        <div class="grid-2" style="align-items:start;">
+          <div class="glass card-pad">
+            <div class="section-title">
+              <span>Interior Floorplan Designer</span>
+              <span id="floorplan-city-label" class="badge"></span>
+            </div>
+            <p style="font-size:0.82rem; color:var(--text-secondary); margin-bottom:12px;">
+              Choose equipment or decor below, then click any tile to place or upgrade it.
+            </p>
+
+            <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px;" id="furniture-palette"></div>
+            <div class="floorplan-grid" id="floorplan-grid"></div>
+          </div>
+
+          <div class="glass card-pad">
+            <div class="section-title">Location Metrics &amp; Equipment Info</div>
+            <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; margin-bottom:16px;">
+              <div class="kpi-pill">
+                <div class="kpi-label">Satisfaction</div>
+                <div id="fp-sat" class="kpi-val mono" style="color:var(--accent-emerald);">50%</div>
+              </div>
+              <div class="kpi-pill">
+                <div class="kpi-label">Capacity</div>
+                <div id="fp-cap" class="kpi-val mono" style="color:var(--accent-blue);">100</div>
+              </div>
+              <div class="kpi-pill">
+                <div class="kpi-label">Morale</div>
+                <div id="fp-morale" class="kpi-val mono" style="color:var(--accent-amber);">50%</div>
+              </div>
+            </div>
+            <div id="floorplan-catalog-info" style="font-size:0.84rem; color:var(--text-secondary); line-height:1.6;"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: RIVALS & CREW -->
+      <section class="tab-panel" id="tab-people">
+        <div class="grid-2" style="align-items:start;">
+          <div class="glass card-pad">
+            <div class="section-title">AI Rival Corporations</div>
+            <div id="rivals-list" style="display:flex; flex-direction:column; gap:12px;"></div>
+          </div>
+
+          <div class="glass card-pad">
+            <div class="section-title">C-Suite, Managers &amp; Key Figures</div>
+            <div id="characters-list" style="display:flex; flex-direction:column; gap:12px;"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: HQ, R&D & WALL ST -->
+      <section class="tab-panel" id="tab-hq">
+        <div class="grid-3" style="align-items:start;">
+          <div class="glass card-pad">
+            <div class="section-title">
+              <span>HQ Skyscraper</span>
+              <button type="button" class="btn btn-sm btn-primary" id="build-floor-btn">+ Build Floor (Ƀ8,000)</button>
+            </div>
+            <div class="tower-stack" id="hq-tower"></div>
+          </div>
+
+          <div class="glass card-pad">
+            <div class="section-title">R&amp;D Innovation Lab</div>
+            <div id="rnd-projects" style="display:flex; flex-direction:column; gap:10px;"></div>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:18px;">
+            <div class="glass card-pad">
+              <div class="section-title">Capital Markets &amp; IPO</div>
+              <div id="ipo-status-box" style="font-size:0.84rem; margin-bottom:12px;"></div>
+              <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
+                <button type="button" class="btn btn-sm btn-success" id="take-loan-btn">Borrow Ƀ10,000</button>
+                <button type="button" class="btn btn-sm" id="repay-loan-btn">Repay Ƀ5,000</button>
+                <button type="button" class="btn btn-sm btn-amber" id="issue-bond-btn">Issue Bond (Ƀ15,000)</button>
+              </div>
+              <div class="mono" style="font-size:0.8rem; color:var(--text-secondary);">
+                Active Loan: <span id="hq-loan-val">Ƀ0</span> | Corporate Bonds: <span id="hq-bond-val">Ƀ0</span>
+              </div>
+            </div>
+
+            <div class="glass card-pad">
+              <div class="section-title">Venture Capital Portfolio</div>
+              <div id="vc-list" style="display:flex; flex-direction:column; gap:10px;"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 6: AI EXECUTIVE DESK -->
+      <section class="tab-panel" id="tab-exec-desk">
+        <div class="grid-2" style="align-items:start;">
+          <div class="glass card-pad">
+            <div class="section-title">AI Executive Command Center</div>
+            <p style="font-size:0.84rem; color:var(--text-secondary); margin-bottom:10px;">
+              Enter any custom executive order, stunt, or market maneuver to send to <code class="mono">/api/ai</code>.
+            </p>
+            <textarea id="exec-order-input" rows="3" placeholder="e.g., Host a midnight blimp launch party and challenge rivals to a live speed-build..."></textarea>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:10px;">
+              <span id="exec-status" class="mono" style="font-size:0.78rem; color:var(--text-muted);">Ready</span>
+              <button type="button" class="btn btn-primary" id="execute-order-btn">Execute Order</button>
+            </div>
+
+            <div style="margin-top:16px;">
+              <div style="font-size:0.78rem; color:var(--text-secondary); margin-bottom:8px;">Quick Presets:</div>
+              <div style="display:flex; flex-wrap:wrap; gap:8px;">
+                <button type="button" class="btn btn-sm exec-preset" data-cmd="Launch a viral midnight flash-sale with limited edition merch.">Viral Flash Sale</button>
+                <button type="button" class="btn btn-sm exec-preset" data-cmd="Poach top specialists from rival offices with signing bonuses.">Talent Raid</button>
+                <button type="button" class="btn btn-sm exec-preset" data-cmd="Host a press briefing highlighting our sustainable operations.">PR Counterstrike</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass card-pad">
+            <div class="section-title">Latest Executive Fallout</div>
+            <div id="exec-fallout-card" style="font-size:0.88rem; color:var(--text-secondary);">
+              No executive orders executed yet. Send a command to see financial and market fallout.
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
   </div>
 
-  <!-- TAB 2: STORE OPERATIONS -->
-  <div id="tab-ops" class="card hidden"></div>
-
-  <!-- TAB 3: HQ, R&D & C-SUITE -->
-  <div id="tab-hq" class="card hidden"></div>
-
-  <!-- TAB 4: BANK, IPO, STOCKS, VC & M&A -->
-  <div id="tab-fin" class="card hidden"></div>
-
-  <!-- TAB 5: AI EXECUTIVE DESK -->
-  <div id="tab-ai" class="card hidden">
-    <h2>🧠 AI EXECUTIVE COMMAND — DO LITERALLY ANYTHING</h2>
-    <p>Type any wild idea, publicity stunt, rival sabotage, product pivot, or corporate deal—and Groq AI will simulate the exact fallout:</p>
-    <div style="margin-bottom:8px;">
-      <button onclick="setPreset('leak')">🎭 Leak Rival Secret Recipe</button>
-      <button onclick="setPreset('viral')">🛸 Viral Celebrity Collab</button>
-      <button onclick="setPreset('poach')">🕵️ Poach Rival Engineers</button>
-    </div>
-    <input id="ai-order-input" placeholder="e.g., Host a midnight tournament at our flagship location to go viral" />
-    <button class="gold" style="width:100%; padding:12px;" onclick="sendAiOrder()" id="ai-order-btn">⚡ EXECUTE AI ORDER</button>
-    <h3 style="margin-top:18px;">📜 LIVE EXECUTIVE LOG</h3>
-    <div id="ai-feed"></div>
+  <!-- ==================== MODAL & TOASTS ==================== -->
+  <div class="modal-backdrop" id="modal-backdrop">
+    <div class="modal-box" id="modal-box"></div>
   </div>
-</div>
+  <div id="toast-container"></div>
 
-<script>
-let G = null;
-let animTick = 0;
-const cars = [
-  {x: 40, y: 166, dx: 2.2, col: '#facc15'},
-  {x: 740, y: 174, dx: -1.8, col: '#38bdf8'},
-  {x: 426, y: 30, dy: 1.5, col: '#f43f5e'}
-];
+  <script>
+    const STORAGE_KEY = 'biz_sim_2026_save_v1';
 
-function avatarSVG(skin, hair, style, suit, glasses, size=92) {
-  let hairSvg = `<rect x="4" y="2" width="8" height="1" fill="${hair}"/>`;
-  if (style === "part") hairSvg = `<rect x="4" y="1" width="8" height="2" fill="${hair}"/><rect x="3" y="2" width="10" height="2" fill="${hair}"/>`;
-  if (style === "spiky") hairSvg = `<rect x="4" y="0" width="2" height="2" fill="${hair}"/><rect x="7" y="0" width="2" height="2" fill="${hair}"/><rect x="10" y="0" width="2" height="2" fill="${hair}"/><rect x="3" y="2" width="10" height="2" fill="${hair}"/>`;
-  if (style === "long") hairSvg = `<rect x="3" y="1" width="10" height="3" fill="${hair}"/><rect x="3" y="4" width="2" height="6" fill="${hair}"/><rect x="11" y="4" width="2" height="6" fill="${hair}"/>`;
-  const glassSvg = glasses ? `<rect x="5" y="5" width="2" height="2" fill="#38bdf8"/><rect x="9" y="5" width="2" height="2" fill="#38bdf8"/><rect x="7" y="5" width="2" height="1" fill="#111"/>` : "";
+    const SKIN_TONES = ['#f5cba7', '#e0ac69', '#c68642', '#8d5524', '#5c3818', '#fde2cf'];
+    const HAIR_COLORS = ['#1e293b', '#4a2c18', '#92400e', '#d97706', '#94a3b8', '#38bdf8'];
+    const SUIT_COLORS = ['#1e293b', '#0f172a', '#1e3a8a', '#312e81', '#064e3b', '#7f1d1d'];
 
-  return `<svg width="${size}" height="${size}" viewBox="0 0 16 16" shape-rendering="crispEdges" style="border:4px solid #facc15; background:#090d16; padding:5px; box-shadow:4px 4px 0 #000;">
-    <rect x="4" y="3" width="8" height="7" fill="${skin}"/>
-    ${hairSvg}
-    <rect x="5" y="5" width="1" height="2" fill="#111"/><rect x="10" y="5" width="1" height="2" fill="#111"/>
-    ${glassSvg}
-    <rect x="7" y="8" width="2" height="1" fill="#7f1d1d"/>
-    <rect x="2" y="10" width="12" height="6" fill="${suit}"/>
-    <rect x="7" y="10" width="2" height="5" fill="#fff"/><rect x="7" y="11" width="2" height="4" fill="#ef4444"/>
-  </svg>`;
-}
+    const CITIES_DATA = [
+      {
+        id: 'blueberg',
+        name: 'Blueberg',
+        rentPerDay: 240,
+        spendingPower: 1.15,
+        demand: 1.1,
+        districts: [
+          { name: 'Harbor Financial', x: 130, y: 115, w: 185, h: 105, demand: 1.25 },
+          { name: 'Glassworks Midtown', x: 365, y: 110, w: 205, h: 110, demand: 1.15 },
+          { name: 'Old Pier Arts', x: 195, y: 265, w: 250, h: 115, demand: 0.95 }
+        ]
+      },
+      {
+        id: 'fan-sansisco',
+        name: 'Fan Sansisco',
+        rentPerDay: 360,
+        spendingPower: 1.35,
+        demand: 1.2,
+        districts: [
+          { name: 'Foggy Ridge Tech', x: 120, y: 105, w: 205, h: 115, demand: 1.35 },
+          { name: 'Cable Car Plaza', x: 365, y: 115, w: 210, h: 110, demand: 1.2 },
+          { name: 'Bayfront Marina', x: 180, y: 260, w: 265, h: 120, demand: 1.05 }
+        ]
+      },
+      {
+        id: 'mes-doins',
+        name: 'Mes Doins',
+        rentPerDay: 190,
+        spendingPower: 1.0,
+        demand: 1.05,
+        districts: [
+          { name: 'Grand Boulevard', x: 130, y: 110, w: 210, h: 110, demand: 1.1 },
+          { name: 'Atelier Quarter', x: 375, y: 110, w: 195, h: 115, demand: 1.15 },
+          { name: 'Riverfront Commons', x: 200, y: 260, w: 255, h: 120, demand: 1.0 }
+        ]
+      },
+      {
+        id: 'new-dork',
+        name: 'New Dork',
+        rentPerDay: 420,
+        spendingPower: 1.45,
+        demand: 1.3,
+        districts: [
+          { name: 'Empire Spire', x: 125, y: 105, w: 210, h: 115, demand: 1.4 },
+          { name: 'Neon SoHo', x: 370, y: 105, w: 210, h: 115, demand: 1.3 },
+          { name: 'Queensbridge Hub', x: 190, y: 260, w: 270, h: 120, demand: 1.1 }
+        ]
+      },
+      {
+        id: 'neo-seattle',
+        name: 'Neo-Seattle',
+        rentPerDay: 260,
+        spendingPower: 1.2,
+        demand: 1.15,
+        districts: [
+          { name: 'Raindome Campus', x: 125, y: 110, w: 215, h: 110, demand: 1.25 },
+          { name: 'Soundview Dock', x: 375, y: 115, w: 205, h: 110, demand: 1.1 },
+          { name: 'Evergreen Commons', x: 200, y: 260, w: 255, h: 120, demand: 1.05 }
+        ]
+      }
+    ];
 
-function drawAvatar() {
-  document.getElementById("avatar-preview").innerHTML = avatarSVG(
-    document.getElementById("f-skin").value,
-    document.getElementById("f-hair").value,
-    document.getElementById("f-hair-style").value,
-    document.getElementById("f-suit").value,
-    document.getElementById("f-glasses").checked,
-    104
-  );
-}
-drawAvatar();
+    const FURNITURE_CATALOG = [
+      { id: 'espresso_bar', name: 'Flagship Bar / Hub', icon: '⚡', cost: 1800, sat: 10, cap: 18, morale: 4, desc: 'Boosts service speed, guest satisfaction, and location capacity.' },
+      { id: 'ergo_pods', name: 'Ergo Pods / Lounges', icon: '🛋️', cost: 2200, sat: 8, cap: 24, morale: 9, desc: 'Improves comfort and lifts team morale.' },
+      { id: 'server_rack', name: 'Smart Tech Core', icon: '🖥️', cost: 3000, sat: 7, cap: 30, morale: 6, desc: 'Streamlines operations and scales throughput.' },
+      { id: 'vip_suite', name: 'VIP Executive Zone', icon: '👑', cost: 4500, sat: 16, cap: 15, morale: 10, desc: 'Attracts high-value visitors and elevates brand prestige.' },
+      { id: 'auto_bot', name: 'Automation Bot', icon: '🤖', cost: 3600, sat: 6, cap: 35, morale: 5, desc: 'Assists with routine tasks to keep capacity high.' },
+      { id: 'security_grid', name: 'Smart Security', icon: '🛡️', cost: 2400, sat: 9, cap: 10, morale: 8, desc: 'Protects equipment and keeps the space calm and secure.' }
+    ];
 
-// Clickable Pixel City Map Setup
-const canvas = document.getElementById("cityCanvas");
-const ctx = canvas.getContext("2d");
+    const RND_PROJECTS = [
+      { id: 'ai_ops', name: 'Predictive Demand AI', cost: 6000, profitBoost: 0.14, brandBoost: 4, done: false, desc: 'Improves unit margins by 14%.' },
+      { id: 'hyper_brand', name: 'Signature Experience 2.0', cost: 9500, profitBoost: 0.1, brandBoost: 12, done: false, desc: 'Boosts brand score by +12 and lifts margins by 10%.' },
+      { id: 'eco_grid', name: 'Zero-Waste Microgrid', cost: 12000, profitBoost: 0.18, brandBoost: 8, done: false, desc: 'Improves unit margins by 18% and adds +8 brand.' }
+    ];
 
-canvas.addEventListener("click", (e) => {
-  if (!G) return;
-  const rect = canvas.getBoundingClientRect();
-  const scaleX = canvas.width / rect.width;
-  const scaleY = canvas.height / rect.height;
-  const mx = (e.clientX - rect.left) * scaleX;
-  const my = (e.clientY - rect.top) * scaleY;
+    let gameState = null;
+    let selectedFurnitureId = FURNITURE_CATALOG[0].id;
+    let selectedDistrictName = null;
+    let simTimer = null;
+    let trafficCars = [];
 
-  G.districts.forEach((d, idx) => {
-    if (mx >= d.x && mx <= d.x + d.w && my >= d.y && my <= d.y + d.h) {
-      G.selectedDistrict = idx;
+    function renderPortraitSVG(person, size = 160) {
+      const skin = person.skinTone || '#e0ac69';
+      const hair = person.hairColor || '#1e293b';
+      const suit = person.suitColor || '#1e293b';
+      const style = person.hairstyle || 'exec';
+      const eyewear = person.eyewear || 'none';
+
+      let hairPath = '';
+      if (style === 'exec') {
+        hairPath = `<path d="M46 56 C46 30, 114 30, 114 56 C110 43, 62 42, 46 56 Z" fill="${hair}" />`;
+      } else if (style === 'slick') {
+        hairPath = `<path d="M45 58 C47 28, 113 28, 115 58 L112 48 C96 36, 62 36, 48 48 Z" fill="${hair}" />`;
+      } else if (style === 'curly') {
+        hairPath = `<circle cx="54" cy="46" r="13" fill="${hair}" /><circle cx="72" cy="38" r="14" fill="${hair}" /><circle cx="92" cy="38" r="14" fill="${hair}" /><circle cx="106" cy="47" r="13" fill="${hair}" />`;
+      } else {
+        hairPath = `<path d="M48 56 C48 36, 112 36, 112 56 L112 46 L48 46 Z" fill="${hair}" />`;
+      }
+
+      let glassesSvg = '';
+      if (eyewear === 'glasses') {
+        glassesSvg = `
+          <rect x="57" y="68" width="18" height="11" rx="3" fill="rgba(255,255,255,0.12)" stroke="#e2e8f0" stroke-width="2" />
+          <rect x="85" y="68" width="18" height="11" rx="3" fill="rgba(255,255,255,0.12)" stroke="#e2e8f0" stroke-width="2" />
+          <line x1="75" y1="73" x2="85" y2="73" stroke="#e2e8f0" stroke-width="2" />
+        `;
+      } else if (eyewear === 'shades') {
+        glassesSvg = `
+          <rect x="55" y="67" width="21" height="13" rx="3" fill="#090d16" stroke="#38bdf8" stroke-width="1.8" />
+          <rect x="84" y="67" width="21" height="13" rx="3" fill="#090d16" stroke="#38bdf8" stroke-width="1.8" />
+          <line x1="76" y1="72" x2="84" y2="72" stroke="#38bdf8" stroke-width="2" />
+        `;
+      }
+
+      return `
+        <svg viewBox="0 0 160 160" width="${size}" height="${size}" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="bgGrad_${size}" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#132238" />
+              <stop offset="100%" stop-color="#090f1d" />
+            </linearGradient>
+          </defs>
+          <rect width="160" height="160" fill="url(#bgGrad_${size})" />
+          <path d="M24 160 C28 118, 56 108, 80 108 C104 108, 132 118, 136 160 Z" fill="${suit}" />
+          <polygon points="68,110 80,142 92,110" fill="#f8fafc" />
+          <polygon points="77,114 83,114 85,138 80,146 75,138" fill="#38bdf8" />
+          <rect x="70" y="92" width="20" height="22" rx="6" fill="${skin}" />
+          <ellipse cx="80" cy="72" rx="28" ry="33" fill="${skin}" />
+          <circle cx="66" cy="73" r="3" fill="#0f172a" />
+          <circle cx="94" cy="73" r="3" fill="#0f172a" />
+          <path d="M71 87 Q80 94 89 87" fill="none" stroke="#0f172a" stroke-width="2.4" stroke-linecap="round" />
+          ${glassesSvg}
+          ${hairPath}
+        </svg>
+      `;
+    }
+
+    function fmtB(num) {
+      const n = Number(num) || 0;
+      const sign = n < 0 ? '-' : '';
+      return `${sign}Ƀ${Math.abs(Math.round(n)).toLocaleString()}`;
+    }
+
+    function showToast(msg, type = 'info') {
+      const wrap = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      el.className = 'toast';
+      if (type === 'good') el.style.borderColor = '#10b981';
+      if (type === 'bad') el.style.borderColor = '#f43f5e';
+      if (type === 'warn') el.style.borderColor = '#f59e0b';
+      el.textContent = msg;
+      wrap.appendChild(el);
+      setTimeout(() => el.remove(), 3500);
+    }
+
+    function pushNews(text, tone = 'info') {
+      if (!gameState) return;
+      gameState.news.unshift({
+        id: `${Date.now()}_${Math.random()}`,
+        day: gameState.day,
+        text,
+        tone
+      });
+      gameState.news = gameState.news.slice(0, 35);
+      renderNewsFeed();
+    }
+
+    async function callAI(payload) {
+      try {
+        const res = await fetch('/api/ai', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return await res.json();
+      } catch (_err) {
+        return localFallbackAI(payload);
+      }
+    }
+
+    function localFallbackAI(payload) {
+      if (payload.type === 'industry') {
+        const name = payload.biz_name || 'Venture Corp';
+        const cleanTicker = name.replace(/[^a-zA-Z]/g, '').toUpperCase().slice(0, 4) || 'VNTQ';
+        return {
+          ticker: cleanTicker,
+          product_name: 'Flagship Experience',
+          secondary_product: 'Member Pass',
+          base_price: 24,
+          unit_cost: 8,
+          branch_label: 'Flagship Hub',
+          rivals: [
+            { name: 'TitanGrid Corp', ticker: 'TTNG', style: 'Price War', stockPrice: 118, aggression: 0.7, share: 24, suitColor: '#7f1d1d', hairColor: '#1e293b', skinTone: '#c68642', hairstyle: 'slick', eyewear: 'shades' },
+            { name: 'Vanguard Pulse', ticker: 'VGPL', style: 'PR Smear', stockPrice: 94, aggression: 0.55, share: 19, suitColor: '#1e3a8a', hairColor: '#92400e', skinTone: '#e0ac69', hairstyle: 'exec', eyewear: 'glasses' },
+            { name: 'Apex Harbor Group', ticker: 'APXH', style: 'Expansion', stockPrice: 142, aggression: 0.8, share: 27, suitColor: '#312e81', hairColor: '#4a2c18', skinTone: '#8d5524', hairstyle: 'buzz', eyewear: 'none' }
+          ],
+          custom_floors: [
+            'Lobby & Concierge Atrium',
+            'Operations & Analytics Deck',
+            'Executive Boardroom & Sky Lounge'
+          ],
+          vc_startups: [
+            { id: 'vc1', name: 'SynthBrew Robotics', sector: 'Automation', valuation: 45000, equityPct: 12, invested: 0, exited: false },
+            { id: 'vc2', name: 'OrbitalPay Clearing', sector: 'FinTech', valuation: 80000, equityPct: 10, invested: 0, exited: false }
+          ],
+          opening_headline: `${name} (${cleanTicker}) enters the market with bold expansion plans.`
+        };
+      }
+
+      if (payload.type === 'crisis') {
+        return {
+          title: 'Supply Bottleneck & Media Spotlight',
+          description: 'A regional transit delay hits shipments right as business press covers your latest move.',
+          option_a_label: 'Air-Freight Express Restock (-Ƀ2,200)',
+          option_a_cash: -2200,
+          option_a_brand: 6,
+          option_a_result: 'Customers experience zero downtime and praise your reliability.',
+          option_b_label: 'Transparent Update & Perks (-Ƀ900)',
+          option_b_cash: -900,
+          option_b_brand: 3,
+          option_b_result: 'Clear updates protect goodwill while conserving cash.'
+        };
+      }
+
+      const cmd = payload.order || 'Executive move';
+      const deltaCash = Math.round((Math.random() * 7000) - 2200);
+      const deltaBrand = Math.round((Math.random() * 10) - 3);
+      const mult = Number((0.96 + Math.random() * 0.14).toFixed(2));
+      return {
+        buckeroos_change: deltaCash,
+        brand_change: deltaBrand,
+        stock_multiplier: mult,
+        headline: `Executive Order: "${cmd.slice(0, 68)}"`,
+        outcome_detail: `Markets react to your directive: cash changed by ${fmtB(deltaCash)} and brand shifted by ${deltaBrand >= 0 ? '+' : ''}${deltaBrand}.`
+      };
+    }
+
+    function initSetupUI() {
+      const founder = {
+        name: 'Alex Mercer',
+        skinTone: SKIN_TONES[1],
+        hairColor: HAIR_COLORS[0],
+        suitColor: SUIT_COLORS[0],
+        hairstyle: 'exec',
+        eyewear: 'none'
+      };
+
+      function buildSwatches(containerId, list, key, activeIdx) {
+        const el = document.getElementById(containerId);
+        el.innerHTML = '';
+        list.forEach((col, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `swatch${idx === activeIdx ? ' active' : ''}`;
+          btn.style.background = col;
+          btn.addEventListener('click', () => {
+            el.querySelectorAll('.swatch').forEach(s => s.classList.remove('active'));
+            btn.classList.add('active');
+            founder[key] = col;
+            refreshPreview();
+          });
+          el.appendChild(btn);
+        });
+      }
+
+      buildSwatches('skin-swatches', SKIN_TONES, 'skinTone', 1);
+      buildSwatches('hair-swatches', HAIR_COLORS, 'hairColor', 0);
+      buildSwatches('suit-swatches', SUIT_COLORS, 'suitColor', 0);
+
+      document.getElementById('founder-hairstyle').addEventListener('change', e => {
+        founder.hairstyle = e.target.value;
+        refreshPreview();
+      });
+      document.getElementById('founder-eyewear').addEventListener('change', e => {
+        founder.eyewear = e.target.value;
+        refreshPreview();
+      });
+      document.getElementById('founder-name').addEventListener('input', e => {
+        founder.name = e.target.value || 'Founder';
+        refreshPreview();
+      });
+
+      let selectedMode = 'career';
+      document.querySelectorAll('#mode-cards .mode-card').forEach(card => {
+        card.addEventListener('click', () => {
+          document.querySelectorAll('#mode-cards .mode-card').forEach(c => c.classList.remove('active'));
+          card.classList.add('active');
+          selectedMode = card.dataset.mode;
+          refreshPreview();
+        });
+      });
+
+      document.querySelectorAll('.preset-concept').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.getElementById('company-name').value = btn.dataset.name;
+          document.getElementById('business-concept').value = btn.dataset.concept;
+          refreshPreview();
+        });
+      });
+
+      function refreshPreview() {
+        const fName = document.getElementById('founder-name').value.trim() || 'Alex Mercer';
+        const cName = document.getElementById('company-name').value.trim() || 'Aether Dynamics';
+        const startCash = selectedMode === 'sandbox' ? 10000000 : 5000;
+        document.getElementById('setup-portrait-wrap').innerHTML = renderPortraitSVG(founder, 168);
+        document.getElementById('preview-founder-name').textContent = fName;
+        document.getElementById('preview-company-tagline').textContent = `${cName.toUpperCase()} • ${fmtB(startCash)}`;
+      }
+
+      document.getElementById('company-name').addEventListener('input', refreshPreview);
+      refreshPreview();
+
+      document.getElementById('start-empire-btn').addEventListener('click', async () => {
+        const btn = document.getElementById('start-empire-btn');
+        btn.disabled = true;
+        btn.textContent = 'Initializing Industry...';
+
+        const fName = document.getElementById('founder-name').value.trim() || 'Alex Mercer';
+        const cName = document.getElementById('company-name').value.trim() || 'Aether Dynamics';
+        const concept = document.getElementById('business-concept').value.trim() || 'Innovative enterprise';
+
+        const aiData = await callAI({
+          type: 'industry',
+          biz_name: cName,
+          concept
+        });
+
+        const startCash = selectedMode === 'sandbox' ? 10000000 : 5000;
+        const floorplans = {};
+        const branchesByCity = {};
+
+        CITIES_DATA.forEach(c => {
+          floorplans[c.id] = Array.from({ length: 18 }, (_, i) =>
+            i === 0 ? { furnitureId: 'espresso_bar', level: 1 } : null
+          );
+          branchesByCity[c.id] = [];
+        });
+
+        branchesByCity.blueberg.push({
+          id: 'br-1',
+          district: 'Harbor Financial',
+          name: `${aiData.branch_label || 'Flagship'} #1`,
+          level: 1
+        });
+
+        const floors = Array.isArray(aiData.custom_floors) && aiData.custom_floors.length >= 2
+          ? aiData.custom_floors.map((label, idx) => ({ floorNum: idx + 1, label, bonus: 1500 * (idx + 1) }))
+          : [
+              { floorNum: 1, label: 'Executive Lobby & Atrium', bonus: 1500 },
+              { floorNum: 2, label: 'Strategy & Operations Deck', bonus: 3000 }
+            ];
+
+        const vcList = Array.isArray(aiData.vc_startups) && aiData.vc_startups.length > 0
+          ? aiData.vc_startups.map((v, i) => ({
+              id: v.id || `vc-${i + 1}`,
+              name: v.name || `Venture ${i + 1}`,
+              sector: v.sector || 'Tech',
+              valuation: Number(v.valuation) || 50000,
+              equityPct: Number(v.equityPct) || 12,
+              invested: 0,
+              exited: false
+            }))
+          : [
+              { id: 'vc-1', name: 'PulseGrid Robotics', sector: 'Robotics', valuation: 50000, equityPct: 12, invested: 0, exited: false }
+            ];
+
+        gameState = {
+          mode: selectedMode,
+          day: 1,
+          paused: false,
+          cash: startCash,
+          valuation: startCash * 2,
+          valuationHistory: [startCash * 2],
+          brand: 52,
+          price: Number(aiData.base_price) || 24,
+          unitCost: Number(aiData.unit_cost) || 8,
+          productName: aiData.product_name || 'Core Offering',
+          secondaryProduct: aiData.secondary_product || 'Premium Add-On',
+          ticker: aiData.ticker || 'EXEC',
+          companyName: cName,
+          concept,
+          currentCityId: 'blueberg',
+          founder: { ...founder, name: fName },
+          branchesByCity,
+          floorplans,
+          rivals: (aiData.rivals || []).map((r, i) => ({
+            id: `riv-${i}`,
+            name: r.name || `Rival ${i + 1}`,
+            ticker: r.ticker || `RV${i + 1}`,
+            style: r.style || 'Aggressive',
+            stockPrice: Number(r.stockPrice) || 100,
+            aggression: Number(r.aggression) || 0.6,
+            share: Number(r.share) || 20,
+            ownedShares: 0,
+            acquired: false,
+            skinTone: r.skinTone || SKIN_TONES[i % SKIN_TONES.length],
+            hairColor: r.hairColor || HAIR_COLORS[i % HAIR_COLORS.length],
+            suitColor: r.suitColor || SUIT_COLORS[(i + 2) % SUIT_COLORS.length],
+            hairstyle: r.hairstyle || 'exec',
+            eyewear: r.eyewear || 'none'
+          })),
+          characters: [
+            { id: 'c-coo', role: 'COO', name: 'Elena Vance', morale: 82, salary: 420, hired: true, bonusText: '+12% Branch Throughput', skinTone: '#e0ac69', hairColor: '#4a2c18', suitColor: '#1e3a8a', hairstyle: 'slick', eyewear: 'glasses' },
+            { id: 'c-cfo', role: 'CFO', name: 'Marcus Sterling', morale: 85, salary: 460, hired: true, bonusText: 'Lower Loan Interest', skinTone: '#8d5524', hairColor: '#1e293b', suitColor: '#0f172a', hairstyle: 'buzz', eyewear: 'none' },
+            { id: 'c-cmo', role: 'CMO', name: 'Sora Takahashi', morale: 78, salary: 390, hired: false, bonusText: '+8% Sales & +1 Brand/d', skinTone: '#f5cba7', hairColor: '#1e293b', suitColor: '#312e81', hairstyle: 'curly', eyewear: 'shades' },
+            { id: 'c-journo', role: 'Press Critic', name: 'Devon Brooks', morale: 70, salary: 0, hired: false, isNpc: true, bonusText: 'Media & PR Insights', skinTone: '#c68642', hairColor: '#92400e', suitColor: '#064e3b', hairstyle: 'exec', eyewear: 'glasses' }
+          ],
+          floors,
+          rnd: RND_PROJECTS.map(p => ({ ...p })),
+          loan: 0,
+          bonds: 0,
+          ipoLaunched: false,
+          playerShares: 0,
+          sharePrice: 25,
+          vc: vcList,
+          news: [],
+          lastNet: 0,
+          careerWon: false
+        };
+
+        pushNews(aiData.opening_headline || `${cName} is officially open for business.`, 'good');
+        btn.disabled = false;
+        btn.textContent = 'Launch Empire →';
+        enterGameShell();
+      });
+
+      document.getElementById('setup-load-btn').addEventListener('click', () => {
+        if (loadFromStorage()) {
+          enterGameShell();
+        } else {
+          showToast('No saved game found in browser storage.', 'warn');
+        }
+      });
+    }
+
+    function enterGameShell() {
+      document.getElementById('setup-screen').style.display = 'none';
+      document.getElementById('game-shell').style.display = 'flex';
+      initTraffic();
+      renderAll();
+      startSimulationLoop();
+    }
+
+    function getTotalBranches() {
+      return Object.values(gameState.branchesByCity).reduce((sum, arr) => sum + arr.length, 0);
+    }
+
+    function getFloorplanStats(cityId) {
+      const tiles = gameState.floorplans[cityId] || [];
+      let sat = 45;
+      let cap = 80;
+      let morale = 50;
+      tiles.forEach(t => {
+        if (!t) return;
+        const item = FURNITURE_CATALOG.find(f => f.id === t.furnitureId);
+        if (!item) return;
+        sat += item.sat * t.level;
+        cap += item.cap * t.level;
+        morale += item.morale * t.level;
+      });
+      return {
+        sat: Math.min(100, sat),
+        cap,
+        morale: Math.min(100, morale)
+      };
+    }
+
+    function getRndMultipliers() {
+      let profitMult = 1;
+      let brandBonus = 0;
+      gameState.rnd.forEach(p => {
+        if (p.done) {
+          profitMult += p.profitBoost;
+          brandBonus += p.brandBoost;
+        }
+      });
+      return { profitMult, brandBonus };
+    }
+
+    function simulateDay() {
+      if (!gameState) return;
+      gameState.day += 1;
+
+      const { profitMult } = getRndMultipliers();
+      const marginPerUnit = Math.max(2, gameState.price - gameState.unitCost);
+      const hiredCrew = gameState.characters.filter(c => c.hired);
+      const hasCoo = hiredCrew.some(c => c.role === 'COO');
+      const hasCfo = hiredCrew.some(c => c.role === 'CFO');
+      const hasCmo = hiredCrew.some(c => c.role === 'CMO');
+
+      let totalRevenue = 0;
+      let totalRent = 0;
+
+      CITIES_DATA.forEach(city => {
+        const branches = gameState.branchesByCity[city.id] || [];
+        if (branches.length === 0) return;
+        const fp = getFloorplanStats(city.id);
+        totalRent += branches.length * city.rentPerDay;
+
+        const priceFactor = Math.max(0.25, 1.45 - (gameState.price / 65));
+        const brandFactor = 0.6 + (gameState.brand / 100);
+        const cooMult = hasCoo ? 1.12 : 1;
+        const cmoMult = hasCmo ? 1.08 : 1;
+
+        const unitsSold = Math.round(
+          branches.length * (fp.cap * 0.45) * city.demand * city.spendingPower * priceFactor * brandFactor * cooMult * cmoMult
+        );
+        totalRevenue += unitsSold * marginPerUnit * profitMult;
+      });
+
+      const salaries = hiredCrew.reduce((s, c) => s + c.salary, 0);
+      const loanInterest = Math.round(gameState.loan * (hasCfo ? 0.004 : 0.008));
+      const bondCoupon = Math.round(gameState.bonds * 0.006);
+      const hqBonus = gameState.floors.reduce((s, f) => s + f.bonus * 0.12, 0);
+
+      const netCash = Math.round(totalRevenue + hqBonus - totalRent - salaries - loanInterest - bondCoupon);
+      gameState.cash += netCash;
+      gameState.lastNet = netCash;
+
+      if (hasCmo) {
+        gameState.brand = Math.min(100, gameState.brand + 1);
+      }
+
+      gameState.rivals.forEach(riv => {
+        if (riv.acquired) return;
+        const swing = ((Math.random() - 0.47) * 8) * (0.6 + riv.aggression);
+        riv.stockPrice = Math.max(15, Math.round(riv.stockPrice + swing));
+        if (Math.random() < 0.16 * riv.aggression) {
+          if (riv.style.toLowerCase().includes('price')) {
+            gameState.brand = Math.max(5, gameState.brand - 2);
+            pushNews(`${riv.name} (${riv.ticker}) launched a discount blitz in your territory.`, 'warn');
+          } else if (riv.style.toLowerCase().includes('smear')) {
+            gameState.brand = Math.max(5, gameState.brand - 3);
+            pushNews(`${riv.name} released negative press against ${gameState.companyName}.`, 'bad');
+          } else {
+            riv.share = Math.min(45, riv.share + 1);
+            pushNews(`${riv.name} expanded into a new urban district.`, 'warn');
+          }
+        }
+      });
+
+      gameState.vc.forEach(v => {
+        if (!v.exited) {
+          v.valuation = Math.round(v.valuation * (1 + (Math.random() * 0.08 - 0.02)));
+        }
+      });
+
+      const branchVal = getTotalBranches() * 14000;
+      const floorVal = gameState.floors.length * 10000;
+      const brandVal = gameState.brand * 650;
+      const newVal = Math.max(1000, Math.round(gameState.cash + branchVal + floorVal + brandVal - gameState.loan));
+      gameState.valuation = newVal;
+      gameState.valuationHistory.push(newVal);
+      if (gameState.valuationHistory.length > 30) {
+        gameState.valuationHistory.shift();
+      }
+      if (gameState.ipoLaunched) {
+        gameState.sharePrice = Math.max(5, Math.round(gameState.valuation / 2000));
+      }
+
+      if (gameState.mode === 'career' && !gameState.careerWon && gameState.valuation >= 1000000) {
+        gameState.careerWon = true;
+        pushNews(`Career Milestone Reached! ${gameState.companyName} hit Ƀ1,000,000 valuation!`, 'good');
+        showToast('Career Goal Reached: Ƀ1,000,000 Valuation!', 'good');
+      }
+
+      if (gameState.day % 6 === 0 && !gameState.paused) {
+        triggerCrisisModal();
+      }
+
       renderAll();
     }
-  });
-});
 
-function animateMap() {
-  if (G) {
-    animTick++;
-    ctx.fillStyle = "#14532d";
-    ctx.fillRect(0, 0, 820, 340);
-
-    // River
-    ctx.fillStyle = "#0284c7";
-    ctx.fillRect(755, 0, 65, 340);
-    ctx.fillStyle = "#38bdf8";
-    for (let y = (animTick % 20); y < 340; y += 20) {
-      ctx.fillRect(768, y, 14, 4);
-      ctx.fillRect(792, y + 10, 14, 4);
+    function startSimulationLoop() {
+      if (simTimer) clearInterval(simTimer);
+      simTimer = setInterval(() => {
+        if (gameState && !gameState.paused) {
+          simulateDay();
+        }
+      }, 4500);
     }
 
-    // Roads
-    ctx.fillStyle = "#334155";
-    ctx.fillRect(0, 160, 755, 24);
-    ctx.fillRect(420, 0, 24, 340);
-    ctx.fillStyle = "#facc15";
-    for (let x = 0; x < 755; x += 24) ctx.fillRect(x, 171, 12, 2);
-    for (let y = 0; y < 340; y += 24) ctx.fillRect(431, y, 2, 12);
+    function saveToStorage() {
+      if (!gameState) return;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(gameState));
+      showToast('Game saved to localStorage.', 'good');
+    }
 
-    // Districts
-    G.districts.forEach((d, idx) => {
-      const isSel = idx === G.selectedDistrict;
-      ctx.fillStyle = isSel ? "rgba(250, 204, 21, 0.24)" : "rgba(15, 23, 42, 0.58)";
-      ctx.fillRect(d.x, d.y, d.w, d.h);
-      ctx.strokeStyle = isSel ? "#facc15" : "#64748b";
-      ctx.lineWidth = isSel ? 4 : 2;
-      ctx.strokeRect(d.x, d.y, d.w, d.h);
+    function loadFromStorage() {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return false;
+      try {
+        gameState = JSON.parse(raw);
+        return true;
+      } catch (_e) {
+        return false;
+      }
+    }
 
-      ctx.fillStyle = isSel ? "#facc15" : "#f8fafc";
-      ctx.font = "bold 12px monospace";
-      ctx.fillText(d.name.toUpperCase(), d.x + 8, d.y + 19);
-      ctx.fillStyle = "#94a3b8";
-      ctx.font = "11px monospace";
-      ctx.fillText(`Rent: Ƀ${d.rent} | Traffic: ${d.traffic}`, d.x + 8, d.y + 35);
+    function renderAll() {
+      if (!gameState) return;
+      renderTopbar();
+      renderOverview();
+      renderWorldTab();
+      renderInteriorTab();
+      renderPeopleTab();
+      renderHqTab();
+      renderNewsFeed();
+    }
 
-      // Rival Building
-      const rival = G.rivals[idx % Math.max(1, G.rivals.length)];
-      if (rival) {
-        const rx = d.x + d.w - 46;
-        const ry = d.y + 46;
-        ctx.fillStyle = "#ef4444";
-        ctx.fillRect(rx, ry, 34, 38);
-        ctx.fillStyle = "#fecaca";
-        ctx.fillRect(rx + 6, ry + 6, 8, 8);
-        ctx.fillRect(rx + 20, ry + 6, 8, 8);
-        ctx.fillStyle = "#fff";
-        ctx.font = "bold 9px monospace";
-        ctx.fillText(rival.ticker, rx + 3, ry + 32);
+    function renderTopbar() {
+      document.getElementById('hud-portrait').innerHTML = renderPortraitSVG(gameState.founder, 42);
+      document.getElementById('hud-company').textContent = gameState.companyName;
+      document.getElementById('hud-ticker').textContent = gameState.ticker;
+      const curCity = CITIES_DATA.find(c => c.id === gameState.currentCityId) || CITIES_DATA[0];
+      document.getElementById('hud-city-badge').textContent = `✈ ${curCity.name}`;
+      document.getElementById('hud-founder-line').textContent =
+        `Founder: ${gameState.founder.name} • Mode: ${gameState.mode.toUpperCase()}`;
+
+      document.getElementById('kpi-cash').textContent = fmtB(gameState.cash);
+      document.getElementById('kpi-valuation').textContent = fmtB(gameState.valuation);
+      const netEl = document.getElementById('kpi-net');
+      netEl.textContent = `${gameState.lastNet >= 0 ? '+' : ''}${fmtB(gameState.lastNet)}`;
+      netEl.style.color = gameState.lastNet >= 0 ? 'var(--accent-emerald)' : 'var(--accent-rose)';
+      document.getElementById('kpi-brand').textContent = `${gameState.brand}/100`;
+      document.getElementById('kpi-day').textContent = `Day ${gameState.day}`;
+      document.getElementById('toggle-pause-btn').textContent = gameState.paused ? '▶' : '⏸';
+    }
+
+    function renderOverview() {
+      const hist = gameState.valuationHistory;
+      const svg = document.getElementById('valuation-sparkline');
+      if (hist.length > 1) {
+        const min = Math.min(...hist);
+        const max = Math.max(...hist);
+        const span = Math.max(1, max - min);
+        const pts = hist.map((v, idx) => {
+          const x = (idx / (hist.length - 1)) * 310 + 5;
+          const y = 80 - ((v - min) / span) * 65;
+          return `${x.toFixed(1)},${y.toFixed(1)}`;
+        }).join(' ');
+        svg.innerHTML = `<polyline fill="none" stroke="#38bdf8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" points="${pts}" />`;
+        const first = hist[0] || 1;
+        const last = hist[hist.length - 1];
+        const pct = (((last - first) / first) * 100).toFixed(1);
+        const deltaBadge = document.getElementById('spark-delta');
+        deltaBadge.textContent = `${Number(pct) >= 0 ? '+' : ''}${pct}%`;
+        deltaBadge.className = `badge mono ${Number(pct) >= 0 ? 'badge-emerald' : 'badge-rose'}`;
       }
 
-      // Player Stores
-      const myStores = G.locations.filter(l => l.district === d.name);
-      myStores.forEach((st, sIdx) => {
-        const bx = d.x + 12 + (sIdx * 42);
-        const by = d.y + 52;
-        ctx.fillStyle = "#22c55e";
-        ctx.fillRect(bx, by, 34, 34);
-        ctx.fillStyle = "#facc15";
-        ctx.fillRect(bx - 2, by - 6, 38, 6);
-        ctx.fillStyle = "#052e16";
-        ctx.fillRect(bx + 12, by + 18, 10, 16);
-        ctx.fillStyle = "#fff";
-        ctx.font = "bold 10px monospace";
-        ctx.fillText(`#${sIdx+1}`, bx + 8, by + 13);
-      });
-    });
+      document.getElementById('ov-primary-prod').textContent = gameState.productName;
+      document.getElementById('ov-secondary-prod').textContent = gameState.secondaryProduct;
+      document.getElementById('ov-price').textContent = fmtB(gameState.price);
+      document.getElementById('ov-cost').textContent = fmtB(gameState.unitCost);
 
-    // Cars
-    cars.forEach(c => {
-      if (c.dx) {
-        c.x += c.dx;
-        if (c.x > 745) c.x = 0;
-        if (c.x < 0) c.x = 745;
-        ctx.fillStyle = c.col;
-        ctx.fillRect(c.x, c.y, 14, 7);
+      const goalEl = document.getElementById('mode-goal-banner');
+      if (gameState.mode === 'career') {
+        goalEl.textContent = `Career Goal: ${fmtB(gameState.valuation)} / Ƀ1,000,000 ${gameState.careerWon ? '(REACHED)' : ''}`;
+      } else if (gameState.mode === 'sandbox') {
+        goalEl.textContent = 'Sandbox Mode: High starting capital enabled.';
       } else {
-        c.y += c.dy;
-        if (c.y > 330) c.y = 0;
-        ctx.fillStyle = c.col;
-        ctx.fillRect(c.x, c.y, 7, 14);
+        goalEl.textContent = 'Endless Mode: Continuous scaling active.';
       }
-    });
-  }
-  requestAnimationFrame(animateMap);
-}
-animateMap();
 
-async function startGame() {
-  const btn = document.getElementById("launch-btn");
-  btn.innerText = "⏳ GROQ AI GENERATING WORLD...";
-  btn.disabled = true;
-
-  const biz_name = document.getElementById("b-name").value || "Neon Corp";
-  const concept = document.getElementById("b-concept").value || "Tech Startup";
-  const mode = document.getElementById("b-mode").value;
-
-  let ind = {
-    ticker: biz_name.slice(0,4).toUpperCase(),
-    product_name: "Signature Product",
-    secondary_product: "VIP Reserve Edition",
-    base_price: 24, unit_cost: 7, branch_label: "Branch",
-    rivals: [
-      {name: "Apex Syndicate", ticker: "APEX", price: 48.0, ceo: "Victor Sterling"},
-      {name: "Nova Dynamics", ticker: "NOVA", price: 31.0, ceo: "Kira Chen"},
-      {name: "ValueMart Corp", ticker: "VALU", price: 17.5, ceo: "Bob Vance"}
-    ],
-    custom_floors: ["Operations Command", "R&D Innovation Lab", "Investment Banking", "Global PR & Legal"],
-    vc_startups: [
-      {name: "ByteBite AI", pitch: "Smart neural vending machines", ask: 3000, equity: 15},
-      {name: "GreenGrid Drones", pitch: "Zero-emission autonomous delivery", ask: 6000, equity: 12},
-      {name: "SynthWave Media", pitch: "Holographic billboard ad network", ask: 4500, equity: 18}
-    ],
-    opening_headline: `${biz_name} opens with Ƀ5,000 Buckeroos!`
-  };
-
-  try {
-    const res = await fetch("/api/ai", {
-      method: "POST", headers: {"Content-Type": "application/json"},
-      body: JSON.stringify({ type: "industry", biz_name, concept })
-    });
-    if (res.ok) {
-      const data = await res.json();
-      if (!data.error) ind = { ...ind, ...data };
-    }
-  } catch (e) {}
-
-  const cash = mode === "Sandbox" ? 10000000 : 5000;
-  G = {
-    founder: document.getElementById("f-name").value,
-    skin: document.getElementById("f-skin").value,
-    hair: document.getElementById("f-hair").value,
-    style: document.getElementById("f-hair-style").value,
-    suit: document.getElementById("f-suit").value,
-    glasses: document.getElementById("f-glasses").checked,
-    biz_name, concept, mode, ...ind,
-    buckeroos: cash, loan: 0, week: 1, brand: 18, board: 100,
-    is_public: false, ownership: 100, valuation: cash, last_net: 0,
-    rd_unlocked: false, selectedDistrict: 0, activeDilemma: null,
-    ticker_msg: ind.opening_headline,
-    log: [ind.opening_headline],
-    districts: [
-      {name: "Downtown Financial", rent: 1400, traffic: 95, wealth: 95, x: 14, y: 14, w: 392, h: 135},
-      {name: "Silicon Alley", rent: 1100, traffic: 85, wealth: 90, x: 454, y: 14, w: 288, h: 135},
-      {name: "University District", rent: 550, traffic: 90, wealth: 45, x: 14, y: 194, w: 235, h: 132},
-      {name: "Midtown Plaza", rent: 900, traffic: 82, wealth: 75, x: 260, y: 194, w: 146, h: 132},
-      {name: "Oakwood Suburbs", rent: 450, traffic: 60, wealth: 65, x: 454, y: 194, w: 288, h: 132}
-    ],
-    locations: [],
-    hq_floors: ["Lobby & CEO Penthouse"],
-    c_suite: { COO: false, CFO: false, CMO: false, CTO: false },
-    stocks: {},
-    vc_portfolio: []
-  };
-
-  document.getElementById("setup-screen").classList.add("hidden");
-  document.getElementById("game-screen").classList.remove("hidden");
-  document.getElementById("hud-avatar").innerHTML = avatarSVG(G.skin, G.hair, G.style, G.suit, G.glasses, 74);
-  renderAll();
-}
-
-function showTab(name, el) {
-  ["map", "ops", "hq", "fin", "ai"].forEach(t => document.getElementById("tab-" + t).classList.add("hidden"));
-  document.getElementById("tab-" + name).classList.remove("hidden");
-  document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-  el.classList.add("active");
-}
-
-async function nextWeek() {
-  const btn = document.getElementById("next-wk-btn");
-  btn.disabled = true;
-  G.week++;
-  let rev = 0, exp = 0;
-  const cooMult = G.c_suite.COO ? 1.18 : 1.0;
-  const cmoMult = G.c_suite.CMO ? 1.25 : 1.0;
-  const ctoMult = G.c_suite.CTO ? 1.15 : 1.0;
-  const rdMult = G.rd_unlocked ? 1.20 : 1.0;
-
-  G.locations.forEach(loc => {
-    const priceRatio = G.base_price / Math.max(1, loc.price);
-    const demand = loc.traffic * (0.65 + G.brand/100) * (0.75 + (loc.quality/100)*ctoMult) * rdMult * Math.min(1.7, Math.max(0.35, Math.pow(priceRatio, 1.3)));
-    const cap = loc.staff * 48 * cooMult;
-    const sold = Math.floor(Math.min(demand, cap));
-    const lRev = sold * loc.price;
-    const lExp = sold * G.unit_cost + loc.staff * 220 + loc.rent + loc.marketing;
-    loc.sold = sold;
-    loc.profit = lRev - lExp;
-    rev += lRev; exp += lExp;
-    if (loc.marketing > 0) G.brand = Math.min(100, G.brand + (loc.marketing / 380) * cmoMult);
-  });
-
-  exp += G.hq_floors.length * 400;
-  Object.values(G.c_suite).forEach(h => { if (h) exp += 900; });
-  if (G.hq_floors.includes("Investment Banking")) rev += Math.floor(Math.max(0, G.buckeroos) * 0.015);
-  if (G.loan > 0) exp += Math.floor(G.loan * 0.02);
-
-  G.last_net = rev - exp;
-  G.buckeroos += G.last_net;
-  G.valuation = Math.max(5000, G.buckeroos + G.locations.length * 20000 + Math.max(0, G.last_net * 12));
-  G.rivals.forEach(r => r.price = Math.max(3, +(r.price * (0.93 + Math.random()*0.15)).toFixed(2)));
-  G.vc_portfolio.forEach(p => p.current_val = Math.floor(p.current_val * (0.88 + Math.random()*0.34)));
-
-  if (G.week % 3 === 0) {
-    try {
-      const res = await fetch("/api/ai", {
-        method: "POST", headers: {"Content-Type": "application/json"},
-        body: JSON.stringify({ type: "crisis", state: { company: G.biz_name, concept: G.concept, week: G.week, buckeroos: G.buckeroos } })
+      const tbody = document.getElementById('overview-cities-tbody');
+      tbody.innerHTML = '';
+      CITIES_DATA.forEach(c => {
+        const bCount = (gameState.branchesByCity[c.id] || []).length;
+        const share = Math.min(85, 6 + bCount * 9 + Math.round(gameState.brand * 0.15));
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td><strong>${c.name}</strong> ${gameState.currentCityId === c.id ? '<span class="badge">Current</span>' : ''}</td>
+          <td class="mono">${bCount}</td>
+          <td class="mono">${fmtB(c.rentPerDay)}</td>
+          <td class="mono">${share}%</td>
+          <td><button type="button" class="btn btn-sm fly-city-btn" data-city="${c.id}">Fly</button></td>
+        `;
+        tbody.appendChild(tr);
       });
-      if (res.ok) {
-        const ev = await res.json();
-        if (!ev.error && ev.title) G.activeDilemma = ev;
-      }
-    } catch (e) {}
-  }
 
-  if (G.mode === "Career" && G.valuation >= 1000000) {
-    G.ticker_msg = "🏆 CAREER VICTORY! You built a Ƀ1,000,000+ empire!";
-  } else if (G.mode !== "Sandbox" && G.buckeroos < -15000) {
-    G.ticker_msg = "💀 BANKRUPTCY! Creditors seized your assets!";
-  }
-  btn.disabled = false;
-  renderAll();
-}
-
-function resolveDilemma(choice) {
-  const ev = G.activeDilemma;
-  if (!ev) return;
-  if (choice === "A") {
-    G.buckeroos += (ev.option_a_cash || 0);
-    G.brand = Math.min(100, Math.max(0, G.brand + (ev.option_a_brand || 0)));
-    G.ticker_msg = ev.option_a_result;
-    G.log.unshift(`W${G.week}: ${ev.title} → ${ev.option_a_result}`);
-  } else {
-    G.buckeroos += (ev.option_b_cash || 0);
-    G.brand = Math.min(100, Math.max(0, G.brand + (ev.option_b_brand || 0)));
-    G.ticker_msg = ev.option_b_result;
-    G.log.unshift(`W${G.week}: ${ev.title} → ${ev.option_b_result}`);
-  }
-  G.activeDilemma = null;
-  renderAll();
-}
-
-function leaseLoc(idx) {
-  const d = G.districts[idx];
-  const cost = d.rent * 2;
-  if (G.buckeroos < cost) return alert("Not enough Buckeroos!");
-  G.buckeroos -= cost;
-  const count = G.locations.filter(l => l.district === d.name).length + 1;
-  G.locations.push({
-    name: `${d.name} #${count}`, district: d.name, rent: d.rent, traffic: d.traffic,
-    price: G.base_price, quality: 65, staff: 2, marketing: 150, sold: 0, profit: 0
-  });
-  G.ticker_msg = `GRAND OPENING! ${G.biz_name} opened ${d.name} #${count}!`;
-  renderAll();
-}
-
-function buildFloor(fl) {
-  if (G.buckeroos < 4000) return alert("Need Ƀ4,000 Buckeroos!");
-  G.buckeroos -= 4000;
-  G.hq_floors.push(fl);
-  G.ticker_msg = `HQ EXPANSION: ${G.biz_name} constructed ${fl}!`;
-  renderAll();
-}
-
-function unlockRD() {
-  if (G.buckeroos < 6500) return alert("Need Ƀ6,500 Buckeroos!");
-  G.buckeroos -= 6500;
-  G.rd_unlocked = true;
-  G.ticker_msg = `BREAKTHROUGH! ${G.biz_name} launched ${G.secondary_product} (+20% Demand)!`;
-  renderAll();
-}
-
-function buyoutRival(idx) {
-  const r = G.rivals[idx];
-  const cost = Math.floor(r.price * 1500);
-  if (G.buckeroos < cost) return alert(`Need Ƀ${cost.toLocaleString()} Buckeroos!`);
-  G.buckeroos -= cost;
-  G.brand = Math.min(100, G.brand + 20);
-  G.ticker_msg = `HOSTILE TAKEOVER! ${G.biz_name} acquired ${r.name}!`;
-  G.rivals.splice(idx, 1);
-  renderAll();
-}
-
-function fundVC(idx) {
-  const vc = G.vc_startups[idx];
-  if (G.buckeroos < vc.ask) return alert("Not enough Buckeroos!");
-  G.buckeroos -= vc.ask;
-  G.vc_portfolio.push({ name: vc.name, equity: vc.equity, current_val: vc.ask });
-  G.ticker_msg = `VC DEAL: ${G.biz_name} funded ${vc.name} for Ƀ${vc.ask.toLocaleString()}!`;
-  G.vc_startups.splice(idx, 1);
-  renderAll();
-}
-
-function exitVC(idx) {
-  const p = G.vc_portfolio[idx];
-  G.buckeroos += p.current_val;
-  G.ticker_msg = `VC EXIT: Sold ${p.name} stake for Ƀ${p.current_val.toLocaleString()}!`;
-  G.vc_portfolio.splice(idx, 1);
-  renderAll();
-}
-
-function setPreset(type) {
-  const inp = document.getElementById("ai-order-input");
-  const rName = G.rivals[0] ? G.rivals[0].name : "our top rival";
-  if (type === "leak") inp.value = `Leak embarrassing internal memos from ${rName} to the press`;
-  if (type === "viral") inp.value = `Pay a mega-influencer to livestream using our ${G.product_name} for 24 hours`;
-  if (type === "poach") inp.value = `Offer signing bonuses to poach top talent from ${rName}`;
-}
-
-async function sendAiOrder() {
-  const inp = document.getElementById("ai-order-input");
-  const order = inp.value.trim();
-  if (!order) return;
-  const btn = document.getElementById("ai-order-btn");
-  btn.innerText = "⏳ GROQ AI JUDGING..."; btn.disabled = true;
-
-  try {
-    const res = await fetch("/api/ai", {
-      method: "POST", headers: {"Content-Type": "application/json"},
-      body: JSON.stringify({
-        type: "order", order,
-        state: { company: G.biz_name, concept: G.concept, buckeroos: G.buckeroos, locations: G.locations.length, brand: G.brand, week: G.week }
-      })
-    });
-    const out = await res.json();
-    if (out.error) {
-      alert("AI Error: " + out.error);
-    } else {
-      const cashD = out.buckeroos_change || 0;
-      const brandD = out.brand_change || 0;
-      G.buckeroos += cashD;
-      G.brand = Math.min(100, Math.max(0, G.brand + brandD));
-      G.valuation = Math.round(G.valuation * (out.stock_multiplier || 1));
-      G.ticker_msg = out.headline || "Executive order executed!";
-      G.log.unshift(`W${G.week}: ${out.headline} — ${out.outcome_detail} (Ƀ${cashD >= 0 ? '+' : ''}${cashD} | Brand ${brandD >= 0 ? '+' : ''}${brandD}%)`);
-      inp.value = "";
+      tbody.querySelectorAll('.fly-city-btn').forEach(b => {
+        b.addEventListener('click', () => flyToCity(b.dataset.city));
+      });
     }
-  } catch (e) {
-    alert("Network error contacting /api/ai");
-  }
-  btn.innerText = "⚡ EXECUTE AI ORDER"; btn.disabled = false;
-  renderAll();
-}
 
-function renderAll() {
-  document.getElementById("hud-title").innerText = `${G.biz_name} [${G.ticker}]`;
-  document.getElementById("hud-sub").innerText = `CEO: ${G.founder} | Mode: ${G.mode} | ${G.is_public ? 'PUBLIC' : 'PRIVATE'} (${G.ownership}% Equity)`;
-  document.getElementById("news-ticker").innerText = `📰 ${G.ticker_msg}`;
-  document.getElementById("m-cash").innerText = `Ƀ${G.buckeroos.toLocaleString()}`;
-  document.getElementById("m-net").innerText = `${G.last_net >= 0 ? '+' : ''}Ƀ${G.last_net.toLocaleString()}/wk`;
-  document.getElementById("m-val").innerText = `Ƀ${G.valuation.toLocaleString()}`;
-  document.getElementById("m-share").innerText = `Ƀ${(G.valuation/100000).toFixed(2)}/sh`;
-  document.getElementById("m-week").innerText = `W${G.week} (Q${Math.floor((G.week-1)/12)+1})`;
-  document.getElementById("m-owner").innerText = `${G.ownership}% Owned`;
-  document.getElementById("m-brand").innerText = `${G.brand.toFixed(1)}%`;
-  document.getElementById("m-locs").innerText = `${G.locations.length} ${G.branch_label}s`;
-  document.getElementById("m-prod").innerText = G.product_name;
-
-  // Dilemma Banner
-  const dBox = document.getElementById("dilemma-box");
-  if (G.activeDilemma) {
-    dBox.classList.remove("hidden");
-    dBox.innerHTML = `<h3>🚨 BREAKING DILEMMA: ${G.activeDilemma.title}</h3>
-      <p>${G.activeDilemma.description}</p>
-      <button class="gold" onclick="resolveDilemma('A')">⚡ ${G.activeDilemma.option_a_label}</button>
-      <button onclick="resolveDilemma('B')">🛡️ ${G.activeDilemma.option_b_label}</button>`;
-  } else {
-    dBox.classList.add("hidden");
-  }
-
-  // District Inspector
-  const d = G.districts[G.selectedDistrict];
-  const rivalHere = G.rivals[G.selectedDistrict % Math.max(1, G.rivals.length)];
-  const ownedHere = G.locations.filter(l => l.district === d.name).length;
-  document.getElementById("district-inspector").innerHTML = `
-    <div class="card">
-      <h3>📍 ${d.name.toUpperCase()}</h3>
-      <div>Weekly Rent: <b>Ƀ${d.rent.toLocaleString()}</b></div>
-      <div>Foot Traffic: <b>${d.traffic}/100</b></div>
-      <div>District Wealth: <b>${d.wealth}/100</b></div>
-      <div>Rival Presence: <b style="color:#f87171;">${rivalHere ? rivalHere.name : 'None'}</b></div>
-      <div>Your ${G.branch_label}s: <b style="color:#4ade80;">${ownedHere}</b></div>
-      <button class="green" style="width:100%; margin-top:12px;" onclick="leaseLoc(${G.selectedDistrict})">🏗️ LEASE ${G.branch_label.toUpperCase()} (Ƀ${(d.rent*2).toLocaleString()})</button>
-    </div>`;
-
-  // Store Operations
-  document.getElementById("tab-ops").innerHTML = `<h2>🏪 ${G.branch_label.toUpperCase()} OPERATIONS</h2>` +
-    (G.locations.length === 0 ? `<p>Click any district on the Interactive City Map to open your first ${G.branch_label}!</p>` :
-    G.locations.map((l, i) => `
-      <div class="card">
-        <h3>📍 ${l.name} — Net: Ƀ${l.profit.toLocaleString()}/wk (${l.sold} sold)</h3>
-        <div class="grid-5">
-          <div>Price (Ƀ)<input type="number" value="${l.price}" onchange="G.locations[${i}].price=+this.value"></div>
-          <div>Quality %<input type="number" min="10" max="100" value="${l.quality}" onchange="G.locations[${i}].quality=+this.value"></div>
-          <div>Ad Spend/wk<input type="number" step="50" value="${l.marketing}" onchange="G.locations[${i}].marketing=+this.value"></div>
-          <div>Staff: ${l.staff} (Ƀ${l.staff*220}/wk)<br>
-            <button onclick="G.locations[${i}].staff++;renderAll()">+Hire</button>
-            <button class="red" onclick="if(G.locations[${i}].staff>1){G.locations[${i}].staff--;renderAll()}">-Fire</button>
-          </div>
-          <div><br><button class="red" onclick="G.locations.splice(${i},1);renderAll()">🗑️ Close</button></div>
+    function renderNewsFeed() {
+      const feed = document.getElementById('news-feed');
+      if (!feed || !gameState) return;
+      feed.innerHTML = gameState.news.map(n => `
+        <div class="news-item ${n.tone || ''}">
+          <span class="mono" style="color:var(--text-muted); font-size:0.74rem;">Day ${n.day}</span> — ${n.text}
         </div>
-      </div>`).join(""));
+      `).join('');
+    }
 
-  // HQ, R&D & C-Suite
-  const availFloors = G.custom_floors.filter(f => !G.hq_floors.includes(f));
-  document.getElementById("tab-hq").innerHTML = `<div class="grid-2">
-    <div>
-      <h2>🏢 HQ SKYSCRAPER FLOORS</h2>
-      ${G.hq_floors.slice().reverse().map(f => `<div class="card">🧱 ${f}</div>`).join("")}
-      ${availFloors.map(f => `<button class="gold" onclick="buildFloor('${f.replace(/'/g,"\\'")}')">🏗️ Build ${f} (Ƀ4,000)</button>`).join("")}
-      <h2 style="margin-top:16px;">🔬 R&D PRODUCT LAUNCH</h2>
-      ${!G.rd_unlocked ? `<p>Research <b>${G.secondary_product}</b> (+20% Global Demand)</p><button class="green" onclick="unlockRD()">🧪 RESEARCH & LAUNCH (Ƀ6,500)</button>` : `<p style="color:#4ade80;">✅ ${G.secondary_product} Active (+20% Demand)</p>`}
-    </div>
-    <div>
-      <h2>👔 C-SUITE EXECUTIVES (Ƀ900/wk)</h2>
-      ${["COO", "CFO", "CMO", "CTO"].map(r => `<div class="card">${r}: <b>${G.c_suite[r] ? "HIRED" : "VACANT"}</b>
-        <button onclick="G.c_suite['${r}']=!G.c_suite['${r}'];renderAll()">${G.c_suite[r] ? "Fire" : "Hire"}</button></div>`).join("")}
-    </div>
-  </div>`;
+    function flyToCity(cityId) {
+      if (gameState.currentCityId === cityId) return;
+      const flightCost = 450;
+      if (gameState.cash < flightCost) {
+        showToast('Not enough cash for private jet flight (Ƀ450).', 'bad');
+        return;
+      }
+      gameState.cash -= flightCost;
+      gameState.currentCityId = cityId;
+      selectedDistrictName = null;
+      const city = CITIES_DATA.find(c => c.id === cityId);
+      pushNews(`Flew private jet to ${city.name} (-${fmtB(flightCost)}).`);
+      renderAll();
+    }
 
-  // Wall St, VC & M&A
-  document.getElementById("tab-fin").innerHTML = `<div class="grid-3">
-    <div class="card">
-      <h2>🏦 BANK & IPO</h2>
-      <p>Debt: <b>Ƀ${G.loan.toLocaleString()}</b> (2%/wk)</p>
-      <button onclick="G.buckeroos+=5000;G.loan+=5000;renderAll()">Loan Ƀ5,000</button>
-      <button onclick="G.buckeroos+=25000;G.loan+=25000;renderAll()">Loan Ƀ25,000</button>
-      ${G.loan > 0 ? `<button class="green" onclick="const p=Math.min(2500,G.loan,Math.max(0,G.buckeroos));G.buckeroos-=p;G.loan-=p;renderAll()">Repay Ƀ2,500</button>` : ""}
-      <hr>
-      ${!G.is_public ? `<p>Go Public at Ƀ25,000 Valuation!</p><button class="gold" onclick="if(G.valuation>=25000){const r=Math.floor(G.valuation*0.3);G.buckeroos+=r;G.ownership-=30;G.is_public=true;G.ticker_msg='IPO BELL! Raised Ƀ'+r.toLocaleString();renderAll();}else alert('Need Ƀ25,000 Valuation!');">🔔 LAUNCH IPO</button>` : `<p style="color:#4ade80;">PUBLIC [${G.ticker}]</p>`}
-    </div>
-    <div class="card">
-      <h2>📊 RIVAL STOCKS & M&A</h2>
-      ${G.rivals.map((r, i) => `<div><b>${r.name} [${r.ticker}]</b>: Ƀ${r.price} (Own: ${G.stocks[r.ticker]||0})<br>
-        <button onclick="const c=Math.round(${r.price}*10);if(G.buckeroos>=c){G.buckeroos-=c;G.stocks['${r.ticker}']=(G.stocks['${r.ticker}']||0)+10;renderAll();}">Buy 10</button>
-        <button class="red" onclick="if((G.stocks['${r.ticker}']||0)>=10){G.buckeroos+=Math.round(${r.price}*10);G.stocks['${r.ticker}']-=10;renderAll();}">Sell 10</button>
-        <button class="gold" onclick="buyoutRival(${i})">Buyout Ƀ${Math.floor(r.price*1.5)}k</button>
-      </div><hr>`).join("")}
-    </div>
-    <div class="card">
-      <h2>🚀 VENTURE CAPITAL</h2>
-      ${G.vc_startups.map((v, i) => `<div><b>${v.name}</b>: ${v.pitch}<br>Ask: Ƀ${v.ask.toLocaleString()} (${v.equity}%)
-        <button class="green" onclick="fundVC(${i})">Fund</button></div><hr>`).join("")}
-      ${G.vc_portfolio.map((p, i) => `<div>📈 <b>${p.name}</b>: Ƀ${p.current_val.toLocaleString()}
-        <button class="gold" onclick="exitVC(${i})">Cash Out</button></div>`).join("")}
-    </div>
-  </div>`;
+    function renderWorldTab() {
+      const city = CITIES_DATA.find(c => c.id === gameState.currentCityId) || CITIES_DATA[0];
+      document.getElementById('map-city-title').textContent = city.name;
+      document.getElementById('map-district-readout').textContent =
+        selectedDistrictName ? `Selected: ${selectedDistrictName}` : 'Click a district';
 
-  // AI Feed
-  document.getElementById("ai-feed").innerHTML = G.log.slice(0, 10).map(item => `<div class="card">${item}</div>`).join("");
-}
-</script>
+      const flightWrap = document.getElementById('city-flight-cards');
+      flightWrap.innerHTML = '';
+      CITIES_DATA.forEach(c => {
+        const isHere = c.id === city.id;
+        const row = document.createElement('div');
+        row.style.cssText = 'display:flex; justify-content:space-between; align-items:center; padding:10px 12px; border-radius:10px; background:rgba(15,23,42,0.75); border:1px solid var(--border-subtle); gap:8px; flex-wrap:wrap;';
+        row.innerHTML = `
+          <div>
+            <div style="font-weight:700;">${c.name} ${isHere ? '<span class="badge badge-emerald">Current</span>' : ''}</div>
+            <div class="mono" style="font-size:0.75rem; color:var(--text-secondary);">Rent ${fmtB(c.rentPerDay)}/d • Spend ${c.spendingPower}x • Demand ${c.demand}x</div>
+          </div>
+          <button type="button" class="btn btn-sm ${isHere ? '' : 'btn-primary'}" ${isHere ? 'disabled' : ''} data-fly="${c.id}">
+            ${isHere ? 'Landed' : 'Fly (Ƀ450)'}
+          </button>
+        `;
+        flightWrap.appendChild(row);
+      });
+
+      flightWrap.querySelectorAll('button[data-fly]').forEach(btn => {
+        btn.addEventListener('click', () => flyToCity(btn.dataset.fly));
+      });
+
+      const brList = gameState.branchesByCity[city.id] || [];
+      const brBox = document.getElementById('current-city-branches');
+      if (brList.length === 0) {
+        brBox.innerHTML = `<p style="color:var(--text-secondary);">No branches in ${city.name} yet. Click a district on the map to open one.</p>`;
+      } else {
+        brBox.innerHTML = brList.map(b => `
+          <div style="padding:8px 10px; border-radius:8px; background:rgba(15,23,42,0.7); margin-bottom:8px; display:flex; justify-content:space-between;">
+            <strong>${b.name}</strong>
+            <span class="mono" style="color:var(--accent-blue);">${b.district}</span>
+          </div>
+        `).join('');
+      }
+    }
+
+    function initTraffic() {
+      trafficCars = Array.from({ length: 12 }, (_, i) => ({
+        x: Math.random() * 760,
+        y: i % 2 === 0 ? 245 : 92,
+        vx: (i % 2 === 0 ? 1.4 : -1.2) * (0.8 + Math.random() * 0.6)
+      }));
+    }
+
+    function drawCityCanvas() {
+      const canvas = document.getElementById('city-canvas');
+      if (canvas && gameState) {
+        const ctx = canvas.getContext('2d');
+        const city = CITIES_DATA.find(c => c.id === gameState.currentCityId) || CITIES_DATA[0];
+        const branches = gameState.branchesByCity[city.id] || [];
+
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.12)';
+        ctx.lineWidth = 1;
+        for (let x = 0; x < canvas.width; x += 40) {
+          ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, canvas.height); ctx.stroke();
+        }
+        for (let y = 0; y < canvas.height; y += 40) {
+          ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(canvas.width, y); ctx.stroke();
+        }
+
+        ctx.fillStyle = '#162238';
+        ctx.fillRect(0, 236, canvas.width, 18);
+        ctx.fillRect(340, 0, 18, canvas.height);
+
+        city.districts.forEach((d, idx) => {
+          const isSel = selectedDistrictName === d.name;
+          ctx.fillStyle = isSel ? 'rgba(56, 189, 248, 0.22)' : 'rgba(20, 33, 58, 0.85)';
+          ctx.strokeStyle = isSel ? '#38bdf8' : 'rgba(148, 163, 184, 0.35)';
+          ctx.lineWidth = isSel ? 2.5 : 1.5;
+          ctx.beginPath();
+          ctx.roundRect(d.x, d.y, d.w, d.h, 12);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.fillStyle = '#f1f5f9';
+          ctx.font = 'bold 13px Inter, sans-serif';
+          ctx.fillText(d.name, d.x + 12, d.y + 24);
+
+          ctx.fillStyle = '#94a3b8';
+          ctx.font = '11px JetBrains Mono, monospace';
+          ctx.fillText(`Demand ${d.demand}x`, d.x + 12, d.y + 42);
+
+          const dBranches = branches.filter(b => b.district === d.name);
+          dBranches.forEach((_b, bi) => {
+            ctx.fillStyle = '#38bdf8';
+            ctx.fillRect(d.x + 14 + bi * 22, d.y + d.h - 32, 16, 16);
+          });
+
+          const riv = gameState.rivals[idx % gameState.rivals.length];
+          if (riv && !riv.acquired) {
+            ctx.fillStyle = '#f43f5e';
+            ctx.fillRect(d.x + d.w - 30, d.y + d.h - 32, 16, 16);
+          }
+        });
+
+        trafficCars.forEach(car => {
+          car.x += car.vx;
+          if (car.x > canvas.width + 10) car.x = -10;
+          if (car.x < -10) car.x = canvas.width + 10;
+          ctx.fillStyle = '#fbbf24';
+          ctx.beginPath();
+          ctx.arc(car.x, car.y, 4, 0, Math.PI * 2);
+          ctx.fill();
+        });
+      }
+      requestAnimationFrame(drawCityCanvas);
+    }
+
+    function setupCanvasClick() {
+      const canvas = document.getElementById('city-canvas');
+      canvas.addEventListener('click', e => {
+        if (!gameState) return;
+        const rect = canvas.getBoundingClientRect();
+        const scaleX = canvas.width / rect.width;
+        const scaleY = canvas.height / rect.height;
+        const mx = (e.clientX - rect.left) * scaleX;
+        const my = (e.clientY - rect.top) * scaleY;
+
+        const city = CITIES_DATA.find(c => c.id === gameState.currentCityId) || CITIES_DATA[0];
+        const hit = city.districts.find(d => mx >= d.x && mx <= d.x + d.w && my >= d.y && my <= d.y + d.h);
+        if (!hit) return;
+
+        selectedDistrictName = hit.name;
+        const openCost = 4500;
+        openModal(`
+          <span class="badge">DISTRICT EXPANSION</span>
+          <h3 style="font-size:1.15rem; font-weight:800; margin:8px 0 6px;">${hit.name} (${city.name})</h3>
+          <p style="font-size:0.88rem; color:var(--text-secondary); margin-bottom:16px;">
+            District demand multiplier: <strong class="mono">${hit.demand}x</strong> • Daily city rent per branch: <strong class="mono">${fmtB(city.rentPerDay)}</strong>.
+          </p>
+          <div style="display:flex; gap:10px; justify-content:flex-end;">
+            <button type="button" class="btn" id="cancel-district-btn">Cancel</button>
+            <button type="button" class="btn btn-primary" id="confirm-district-btn">Open Branch (${fmtB(openCost)})</button>
+          </div>
+        `);
+
+        document.getElementById('cancel-district-btn').addEventListener('click', () => {
+          closeModal();
+          renderWorldTab();
+        });
+
+        document.getElementById('confirm-district-btn').addEventListener('click', () => {
+          if (gameState.cash < openCost) {
+            showToast('Insufficient cash to open branch.', 'bad');
+            closeModal();
+            return;
+          }
+          gameState.cash -= openCost;
+          const list = gameState.branchesByCity[city.id];
+          list.push({
+            id: `br-${Date.now()}`,
+            district: hit.name,
+            name: `${city.name} Branch #${list.length + 1}`,
+            level: 1
+          });
+          pushNews(`Opened branch in ${hit.name}, ${city.name} (-${fmtB(openCost)}).`, 'good');
+          closeModal();
+          renderAll();
+        });
+      });
+    }
+
+    function renderInteriorTab() {
+      const cityId = gameState.currentCityId;
+      const city = CITIES_DATA.find(c => c.id === cityId) || CITIES_DATA[0];
+      document.getElementById('floorplan-city-label').textContent = `${city.name} Floor`;
+
+      const palette = document.getElementById('furniture-palette');
+      palette.innerHTML = '';
+      FURNITURE_CATALOG.forEach(item => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `btn btn-sm${selectedFurnitureId === item.id ? ' btn-primary' : ''}`;
+        btn.textContent = `${item.icon} ${item.name} (${fmtB(item.cost)})`;
+        btn.addEventListener('click', () => {
+          selectedFurnitureId = item.id;
+          renderInteriorTab();
+        });
+        palette.appendChild(btn);
+      });
+
+      const activeItem = FURNITURE_CATALOG.find(f => f.id === selectedFurnitureId) || FURNITURE_CATALOG[0];
+      document.getElementById('floorplan-catalog-info').innerHTML = `
+        <div style="font-weight:700; color:var(--text-primary); margin-bottom:4px;">${activeItem.icon} ${activeItem.name} — ${fmtB(activeItem.cost)}</div>
+        <p>${activeItem.desc}</p>
+        <div class="mono" style="margin-top:8px; color:var(--accent-blue);">
+          +${activeItem.sat} Satisfaction • +${activeItem.cap} Capacity • +${activeItem.morale} Morale per level
+        </div>
+      `;
+
+      const tiles = gameState.floorplans[cityId];
+      const grid = document.getElementById('floorplan-grid');
+      grid.innerHTML = '';
+      tiles.forEach((tile, idx) => {
+        const div = document.createElement('div');
+        div.className = `floor-tile${tile ? ' placed' : ''}`;
+        if (tile) {
+          const item = FURNITURE_CATALOG.find(f => f.id === tile.furnitureId);
+          div.innerHTML = `
+            <div style="font-size:1.3rem;">${item ? item.icon : '■'}</div>
+            <div style="font-size:0.68rem; font-weight:600; margin-top:2px;">${item ? item.name.split(' ')[0] : 'Unit'}</div>
+            <span class="badge mono" style="padding:1px 6px; font-size:0.65rem; margin-top:2px;">Lv.${tile.level}</span>
+          `;
+        } else {
+          div.innerHTML = '<span style="font-size:0.72rem; color:var(--text-muted);">+ Place</span>';
+        }
+
+        div.addEventListener('click', () => {
+          const cur = tiles[idx];
+          if (!cur) {
+            if (gameState.cash < activeItem.cost) {
+              showToast('Not enough cash to place item.', 'bad');
+              return;
+            }
+            gameState.cash -= activeItem.cost;
+            tiles[idx] = { furnitureId: activeItem.id, level: 1 };
+            pushNews(`Placed ${activeItem.name} in ${city.name}.`, 'good');
+          } else {
+            const upgCost = Math.round(activeItem.cost * 0.75 * cur.level);
+            if (gameState.cash < upgCost) {
+              showToast(`Need ${fmtB(upgCost)} to upgrade.`, 'bad');
+              return;
+            }
+            gameState.cash -= upgCost;
+            cur.level += 1;
+            pushNews(`Upgraded floor unit in ${city.name} to Lv.${cur.level}.`, 'good');
+          }
+          renderAll();
+        });
+
+        grid.appendChild(div);
+      });
+
+      const stats = getFloorplanStats(cityId);
+      document.getElementById('fp-sat').textContent = `${stats.sat}%`;
+      document.getElementById('fp-cap').textContent = stats.cap;
+      document.getElementById('fp-morale').textContent = `${stats.morale}%`;
+    }
+
+    function renderPeopleTab() {
+      const rWrap = document.getElementById('rivals-list');
+      rWrap.innerHTML = '';
+      gameState.rivals.forEach(riv => {
+        const buyoutPrice = riv.stockPrice * 220;
+        const card = document.createElement('div');
+        card.style.cssText = 'padding:12px; border-radius:12px; background:rgba(15,23,42,0.75); border:1px solid var(--border-subtle); display:flex; gap:12px; align-items:center; justify-content:space-between; flex-wrap:wrap;';
+        card.innerHTML = `
+          <div style="display:flex; gap:10px; align-items:center;">
+            <div style="border-radius:10px; overflow:hidden; border:1px solid var(--border-subtle);">${renderPortraitSVG(riv, 52)}</div>
+            <div>
+              <div style="font-weight:700;">${riv.name} <span class="badge mono">${riv.ticker}</span> ${riv.acquired ? '<span class="badge badge-emerald">Acquired</span>' : ''}</div>
+              <div class="mono" style="font-size:0.76rem; color:var(--text-secondary);">
+                Tactic: ${riv.style} • Stock: ${fmtB(riv.stockPrice)} • Owned: ${riv.ownedShares} • Share: ${riv.share}%
+              </div>
+            </div>
+          </div>
+          <div style="display:flex; gap:6px;">
+            <button type="button" class="btn btn-sm" data-buy-stock="${riv.id}" ${riv.acquired ? 'disabled' : ''}>Buy (${fmtB(riv.stockPrice)})</button>
+            <button type="button" class="btn btn-sm btn-danger" data-ma="${riv.id}" ${riv.acquired ? 'disabled' : ''}>M&amp;A (${fmtB(buyoutPrice)})</button>
+          </div>
+        `;
+        rWrap.appendChild(card);
+      });
+
+      rWrap.querySelectorAll('[data-buy-stock]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const riv = gameState.rivals.find(r => r.id === btn.dataset.buyStock);
+          if (!riv || gameState.cash < riv.stockPrice) {
+            showToast('Not enough cash for rival stock.', 'bad');
+            return;
+          }
+          gameState.cash -= riv.stockPrice;
+          riv.ownedShares += 1;
+          showToast(`Bought 1 share of ${riv.ticker}.`, 'good');
+          renderAll();
+        });
+      });
+
+      rWrap.querySelectorAll('[data-ma]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const riv = gameState.rivals.find(r => r.id === btn.dataset.ma);
+          if (!riv) return;
+          const cost = riv.stockPrice * 220;
+          if (gameState.cash < cost) {
+            showToast(`Need ${fmtB(cost)} for M&A buyout.`, 'bad');
+            return;
+          }
+          gameState.cash -= cost;
+          riv.acquired = true;
+          gameState.brand = Math.min(100, gameState.brand + 10);
+          pushNews(`Hostile M&A Complete: ${gameState.companyName} acquired ${riv.name} (-${fmtB(cost)}).`, 'good');
+          renderAll();
+        });
+      });
+
+      const cWrap = document.getElementById('characters-list');
+      cWrap.innerHTML = '';
+      gameState.characters.forEach(ch => {
+        const card = document.createElement('div');
+        card.style.cssText = 'padding:12px; border-radius:12px; background:rgba(15,23,42,0.75); border:1px solid var(--border-subtle); display:flex; gap:12px; align-items:center; justify-content:space-between; flex-wrap:wrap;';
+        card.innerHTML = `
+          <div style="display:flex; gap:10px; align-items:center;">
+            <div style="border-radius:10px; overflow:hidden; border:1px solid var(--border-subtle);">${renderPortraitSVG(ch, 52)}</div>
+            <div>
+              <div style="font-weight:700;">${ch.name} <span class="badge">${ch.role}</span></div>
+              <div class="mono" style="font-size:0.76rem; color:var(--text-secondary);">
+                Morale: ${ch.morale}% • ${ch.salary > 0 ? `Salary: ${fmtB(ch.salary)}/d` : 'Independent'} • ${ch.bonusText}
+              </div>
+            </div>
+          </div>
+          <div style="display:flex; gap:6px;">
+            ${!ch.isNpc ? `<button type="button" class="btn btn-sm ${ch.hired ? '' : 'btn-primary'}" data-toggle-hire="${ch.id}">${ch.hired ? 'Release' : 'Hire'}</button>` : ''}
+            <button type="button" class="btn btn-sm" data-talk="${ch.id}">Talk</button>
+          </div>
+        `;
+        cWrap.appendChild(card);
+      });
+
+      cWrap.querySelectorAll('[data-toggle-hire]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const ch = gameState.characters.find(c => c.id === btn.dataset.toggleHire);
+          if (!ch) return;
+          ch.hired = !ch.hired;
+          showToast(`${ch.hired ? 'Hired' : 'Released'} ${ch.name} (${ch.role}).`, 'info');
+          renderAll();
+        });
+      });
+
+      cWrap.querySelectorAll('[data-talk]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const ch = gameState.characters.find(c => c.id === btn.dataset.talk);
+          if (!ch) return;
+          openDialogueModal(ch);
+        });
+      });
+    }
+
+    function openDialogueModal(ch) {
+      openModal(`
+        <div style="display:flex; gap:14px; align-items:center; margin-bottom:14px;">
+          <div style="border-radius:12px; overflow:hidden;">${renderPortraitSVG(ch, 64)}</div>
+          <div>
+            <h3 style="font-size:1.1rem; font-weight:700;">${ch.name}</h3>
+            <span class="badge">${ch.role}</span>
+          </div>
+        </div>
+        <p style="font-size:0.9rem; color:var(--text-secondary); margin-bottom:16px;">
+          "${ch.name} reviews ${gameState.companyName}'s current momentum. Morale sits at ${ch.morale}%."
+        </p>
+        <div style="display:flex; flex-wrap:wrap; gap:10px; justify-content:flex-end;">
+          <button type="button" class="btn btn-success" id="dlg-pep">Bonus &amp; Alignment (-Ƀ800, +10 Morale)</button>
+          <button type="button" class="btn" id="dlg-close">Close</button>
+        </div>
+      `);
+      document.getElementById('dlg-pep').addEventListener('click', () => {
+        if (gameState.cash < 800) {
+          showToast('Need Ƀ800 for bonus.', 'bad');
+          return;
+        }
+        gameState.cash -= 800;
+        ch.morale = Math.min(100, ch.morale + 10);
+        showToast(`${ch.name} morale boosted to ${ch.morale}%!`, 'good');
+        closeModal();
+        renderAll();
+      });
+      document.getElementById('dlg-close').addEventListener('click', closeModal);
+    }
+
+    function renderHqTab() {
+      const tower = document.getElementById('hq-tower');
+      tower.innerHTML = gameState.floors.map(f => `
+        <div class="tower-floor">
+          <div>
+            <div class="mono" style="font-size:0.74rem; color:var(--accent-blue);">FLOOR ${f.floorNum}</div>
+            <div style="font-weight:700;">${f.label}</div>
+          </div>
+          <span class="badge badge-emerald mono">+${fmtB(f.bonus)} Val</span>
+        </div>
+      `).join('');
+
+      const rndWrap = document.getElementById('rnd-projects');
+      rndWrap.innerHTML = '';
+      gameState.rnd.forEach(p => {
+        const div = document.createElement('div');
+        div.style.cssText = 'padding:12px; border-radius:10px; background:rgba(15,23,42,0.75); border:1px solid var(--border-subtle);';
+        div.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+            <strong>${p.name}</strong>
+            ${p.done
+              ? '<span class="badge badge-emerald">Researched</span>'
+              : `<button type="button" class="btn btn-sm btn-primary" data-rnd="${p.id}">Research (${fmtB(p.cost)})</button>`
+            }
+          </div>
+          <div style="font-size:0.8rem; color:var(--text-secondary); margin-top:4px;">${p.desc}</div>
+        `;
+        rndWrap.appendChild(div);
+      });
+
+      rndWrap.querySelectorAll('[data-rnd]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const p = gameState.rnd.find(x => x.id === btn.dataset.rnd);
+          if (!p || p.done) return;
+          if (gameState.cash < p.cost) {
+            showToast('Insufficient cash for R&D.', 'bad');
+            return;
+          }
+          gameState.cash -= p.cost;
+          p.done = true;
+          gameState.brand = Math.min(100, gameState.brand + p.brandBoost);
+          pushNews(`R&D Complete: ${p.name} unlocked!`, 'good');
+          renderAll();
+        });
+      });
+
+      const ipoBox = document.getElementById('ipo-status-box');
+      if (gameState.ipoLaunched) {
+        ipoBox.innerHTML = `<span class="badge badge-emerald">PUBLICLY TRADED</span> Share Price: <strong class="mono">${fmtB(gameState.sharePrice)}</strong> • Your Shares: <strong class="mono">${gameState.playerShares}</strong>`;
+      } else if (gameState.valuation >= 25000) {
+        ipoBox.innerHTML = `<button type="button" class="btn btn-sm btn-primary" id="launch-ipo-btn">Launch IPO (Raise +Ƀ12,000)</button>`;
+        const b = document.getElementById('launch-ipo-btn');
+        if (b) {
+          b.addEventListener('click', () => {
+            gameState.ipoLaunched = true;
+            gameState.cash += 12000;
+            gameState.playerShares = 1000;
+            pushNews(`${gameState.companyName} (${gameState.ticker}) launched its IPO on Wall Street!`, 'good');
+            renderAll();
+          });
+        }
+      } else {
+        ipoBox.innerHTML = `<span style="color:var(--text-secondary);">IPO unlocks at <strong>Ƀ25,000</strong> valuation (Current: <span class="mono">${fmtB(gameState.valuation)}</span>).</span>`;
+      }
+
+      document.getElementById('hq-loan-val').textContent = fmtB(gameState.loan);
+      document.getElementById('hq-bond-val').textContent = fmtB(gameState.bonds);
+
+      const vcWrap = document.getElementById('vc-list');
+      vcWrap.innerHTML = '';
+      gameState.vc.forEach(v => {
+        const div = document.createElement('div');
+        div.style.cssText = 'padding:10px 12px; border-radius:10px; background:rgba(15,23,42,0.75); border:1px solid var(--border-subtle); display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;';
+        const exitPay = Math.round((v.valuation * v.equityPct) / 100);
+        div.innerHTML = `
+          <div>
+            <div style="font-weight:700;">${v.name} <span class="badge">${v.sector}</span></div>
+            <div class="mono" style="font-size:0.75rem; color:var(--text-secondary);">Val: ${fmtB(v.valuation)} • Equity: ${v.equityPct}%</div>
+          </div>
+          ${v.exited
+            ? '<span class="badge badge-emerald">Exited</span>'
+            : v.invested > 0
+              ? `<button type="button" class="btn btn-sm btn-success" data-vc-exit="${v.id}">Exit (${fmtB(exitPay)})</button>`
+              : `<button type="button" class="btn btn-sm btn-primary" data-vc-inv="${v.id}">Invest (Ƀ5,000)</button>`
+          }
+        `;
+        vcWrap.appendChild(div);
+      });
+
+      vcWrap.querySelectorAll('[data-vc-inv]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const v = gameState.vc.find(x => x.id === btn.dataset.vcInv);
+          if (!v || gameState.cash < 5000) {
+            showToast('Need Ƀ5,000 to invest.', 'bad');
+            return;
+          }
+          gameState.cash -= 5000;
+          v.invested = 5000;
+          pushNews(`Invested Ƀ5,000 into VC startup ${v.name}.`, 'info');
+          renderAll();
+        });
+      });
+
+      vcWrap.querySelectorAll('[data-vc-exit]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const v = gameState.vc.find(x => x.id === btn.dataset.vcExit);
+          if (!v || v.exited) return;
+          const payout = Math.round((v.valuation * v.equityPct) / 100);
+          gameState.cash += payout;
+          v.exited = true;
+          pushNews(`Exited ${v.name} for ${fmtB(payout)}!`, 'good');
+          renderAll();
+        });
+      });
+    }
+
+    function openModal(html) {
+      const box = document.getElementById('modal-box');
+      box.innerHTML = html;
+      document.getElementById('modal-backdrop').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('modal-backdrop').classList.remove('open');
+    }
+
+    async function triggerCrisisModal() {
+      const data = await callAI({
+        type: 'crisis',
+        state: {
+          company: gameState.companyName,
+          day: gameState.day,
+          cash: gameState.cash,
+          brand: gameState.brand
+        }
+      });
+
+      openModal(`
+        <span class="badge badge-amber">⚡ MARKET CRISIS</span>
+        <h3 style="font-size:1.2rem; font-weight:800; margin:8px 0 6px;">${data.title || 'Unexpected Disruption'}</h3>
+        <p style="font-size:0.9rem; color:var(--text-secondary); margin-bottom:18px;">${data.description || ''}</p>
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <button type="button" class="btn btn-primary" id="crisis-opt-a">${data.option_a_label || 'Option A'}</button>
+          <button type="button" class="btn" id="crisis-opt-b">${data.option_b_label || 'Option B'}</button>
+        </div>
+      `);
+
+      document.getElementById('crisis-opt-a').addEventListener('click', () => {
+        gameState.cash += Number(data.option_a_cash) || 0;
+        gameState.brand = Math.max(0, Math.min(100, gameState.brand + (Number(data.option_a_brand) || 0)));
+        pushNews(`${data.title}: ${data.option_a_result || 'Resolved.'}`, 'warn');
+        closeModal();
+        renderAll();
+      });
+
+      document.getElementById('crisis-opt-b').addEventListener('click', () => {
+        gameState.cash += Number(data.option_b_cash) || 0;
+        gameState.brand = Math.max(0, Math.min(100, gameState.brand + (Number(data.option_b_brand) || 0)));
+        pushNews(`${data.title}: ${data.option_b_result || 'Resolved.'}`, 'info');
+        closeModal();
+        renderAll();
+      });
+    }
+
+    function wireGameControls() {
+      document.getElementById('modal-backdrop').addEventListener('click', e => {
+        if (e.target.id === 'modal-backdrop') closeModal();
+      });
+
+      document.querySelectorAll('#nav-tabs .tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#nav-tabs .tab-btn').forEach(b => b.classList.remove('active'));
+          document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+          btn.classList.add('active');
+          document.getElementById(`tab-${btn.dataset.tab}`).classList.add('active');
+        });
+      });
+
+      document.getElementById('toggle-pause-btn').addEventListener('click', () => {
+        gameState.paused = !gameState.paused;
+        renderTopbar();
+      });
+      document.getElementById('step-day-btn').addEventListener('click', simulateDay);
+      document.getElementById('save-game-btn').addEventListener('click', saveToStorage);
+      document.getElementById('load-game-btn').addEventListener('click', () => {
+        if (loadFromStorage()) {
+          renderAll();
+          showToast('Loaded saved empire.', 'good');
+        } else {
+          showToast('No saved game found.', 'warn');
+        }
+      });
+      document.getElementById('new-game-btn').addEventListener('click', () => {
+        if (simTimer) clearInterval(simTimer);
+        document.getElementById('game-shell').style.display = 'none';
+        document.getElementById('setup-screen').style.display = 'block';
+      });
+
+      document.getElementById('price-down-btn').addEventListener('click', () => {
+        gameState.price = Math.max(gameState.unitCost + 1, gameState.price - 2);
+        renderOverview();
+      });
+      document.getElementById('price-up-btn').addEventListener('click', () => {
+        gameState.price += 2;
+        renderOverview();
+      });
+
+      document.getElementById('open-branch-btn').addEventListener('click', () => {
+        const city = CITIES_DATA.find(c => c.id === gameState.currentCityId) || CITIES_DATA[0];
+        const cost = 4500;
+        if (gameState.cash < cost) {
+          showToast(`Need ${fmtB(cost)} to open a branch.`, 'bad');
+          return;
+        }
+        gameState.cash -= cost;
+        const dName = city.districts[gameState.branchesByCity[city.id].length % city.districts.length].name;
+        const list = gameState.branchesByCity[city.id];
+        list.push({ id: `br-${Date.now()}`, district: dName, name: `${city.name} Branch #${list.length + 1}`, level: 1 });
+        pushNews(`Opened branch in ${dName}, ${city.name} (-${fmtB(cost)}).`, 'good');
+        renderAll();
+      });
+
+      document.getElementById('trigger-crisis-btn').addEventListener('click', triggerCrisisModal);
+
+      document.getElementById('marketing-push-btn').addEventListener('click', () => {
+        if (gameState.cash < 1500) {
+          showToast('Need Ƀ1,500 for PR campaign.', 'bad');
+          return;
+        }
+        gameState.cash -= 1500;
+        gameState.brand = Math.min(100, gameState.brand + 7);
+        pushNews(`PR campaign boosted ${gameState.companyName} brand to ${gameState.brand}!`, 'good');
+        renderAll();
+      });
+
+      document.getElementById('build-floor-btn').addEventListener('click', () => {
+        const cost = 8000;
+        if (gameState.cash < cost) {
+          showToast(`Need ${fmtB(cost)} to build a new HQ floor.`, 'bad');
+          return;
+        }
+        gameState.cash -= cost;
+        const nextNum = gameState.floors.length + 1;
+        gameState.floors.push({
+          floorNum: nextNum,
+          label: `Skyscraper Level ${nextNum} — Innovation Suite`,
+          bonus: nextNum * 1800
+        });
+        pushNews(`Constructed HQ Floor ${nextNum} (-${fmtB(cost)}).`, 'good');
+        renderAll();
+      });
+
+      document.getElementById('take-loan-btn').addEventListener('click', () => {
+        gameState.cash += 10000;
+        gameState.loan += 10000;
+        pushNews('Took out Ƀ10,000 bank loan.', 'info');
+        renderAll();
+      });
+
+      document.getElementById('repay-loan-btn').addEventListener('click', () => {
+        const pay = Math.min(5000, gameState.loan, Math.max(0, gameState.cash));
+        if (pay <= 0) {
+          showToast('Nothing to repay or insufficient cash.', 'warn');
+          return;
+        }
+        gameState.cash -= pay;
+        gameState.loan -= pay;
+        pushNews(`Repaid ${fmtB(pay)} on bank loan.`, 'good');
+        renderAll();
+      });
+
+      document.getElementById('issue-bond-btn').addEventListener('click', () => {
+        gameState.cash += 15000;
+        gameState.bonds += 15000;
+        pushNews('Issued Ƀ15,000 in corporate bonds.', 'info');
+        renderAll();
+      });
+
+      document.querySelectorAll('.exec-preset').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.getElementById('exec-order-input').value = btn.dataset.cmd;
+        });
+      });
+
+      document.getElementById('execute-order-btn').addEventListener('click', async () => {
+        const input = document.getElementById('exec-order-input');
+        const cmd = input.value.trim();
+        if (!cmd) {
+          showToast('Enter an executive order first.', 'warn');
+          return;
+        }
+        const statusEl = document.getElementById('exec-status');
+        statusEl.textContent = 'Consulting /api/ai...';
+
+        const res = await callAI({
+          type: 'order',
+          order: cmd,
+          state: {
+            company: gameState.companyName,
+            cash: gameState.cash,
+            valuation: gameState.valuation,
+            brand: gameState.brand
+          }
+        });
+
+        const cashDelta = Number(res.buckeroos_change) || 0;
+        const brandDelta = Number(res.brand_change) || 0;
+        const mult = Number(res.stock_multiplier) || 1;
+
+        gameState.cash += cashDelta;
+        gameState.brand = Math.max(0, Math.min(100, gameState.brand + brandDelta));
+        gameState.valuation = Math.max(1000, Math.round(gameState.valuation * mult));
+        gameState.valuationHistory.push(gameState.valuation);
+
+        const headline = res.headline || `Order: ${cmd}`;
+        const detail = res.outcome_detail || 'Market impact applied.';
+        pushNews(`${headline} — ${detail}`, cashDelta >= 0 ? 'good' : 'warn');
+
+        document.getElementById('exec-fallout-card').innerHTML = `
+          <div style="font-weight:700; color:var(--text-primary); margin-bottom:6px;">${headline}</div>
+          <p style="margin-bottom:10px;">${detail}</p>
+          <div class="mono" style="display:flex; flex-wrap:wrap; gap:10px; font-size:0.8rem;">
+            <span class="badge ${cashDelta >= 0 ? 'badge-emerald' : 'badge-rose'}">Cash: ${cashDelta >= 0 ? '+' : ''}${fmtB(cashDelta)}</span>
+            <span class="badge ${brandDelta >= 0 ? 'badge-emerald' : 'badge-rose'}">Brand: ${brandDelta >= 0 ? '+' : ''}${brandDelta}</span>
+            <span class="badge">Val Mult: ${mult}x</span>
+          </div>
+        `;
+
+        statusEl.textContent = 'Executed';
+        input.value = '';
+        renderAll();
+      });
+
+      setupCanvasClick();
+      requestAnimationFrame(drawCityCanvas);
+    }
+
+    initSetupUI();
+    wireGameControls();
+  </script>
 </body>
 </html>
