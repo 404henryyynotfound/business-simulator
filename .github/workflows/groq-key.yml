@@ -1,0 +1,9 @@
+steps:
+  - uses: actions/checkout@v4
+
+  - name: Create .env from GitHub Secret
+    env:
+      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+    run: |
+      echo "GROQ_API_KEY=$GROQ_API_KEY" >> .env
+      echo "GAME_ENV=development" >> .env
